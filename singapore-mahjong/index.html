@@ -119,14 +119,17 @@ dialog th{font-size:12px;font-weight:600;color:#6a5f42}
 #toast[hidden]{display:none}
 .sr{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .home{grid-area:title;display:flex;align-items:center;gap:8px;min-width:0}
-.port .home{padding-right:20px}.home h1{min-width:0}.home .ib{flex:none;display:grid;place-items:center;text-decoration:none}
+.port .home{padding-right:20px}.home h1{min-width:0}.home .ib{flex:none;display:grid;place-items:center;text-decoration:none;white-space:nowrap;padding:0 10px;font-size:14px;color:#241a04;background:var(--gold);border-color:var(--gold)}
+.short .home h1{display:none}.land .home h1{font-size:13px;flex:none;width:104px}@media(max-width:384px){.port .home h1{display:none}}
+.foot a.btn{text-decoration:none;margin-right:auto;background:none;color:#1b5fa8;padding:0 6px}
+@media(max-width:480px){.foot a.btn{order:3;width:100%;margin:0}}
 </style>
 <!-- visitor stats (GoatCounter) -->
 <script src="../stats.js" defer></script>
 </head>
 <body>
 <div id="app">
- <div class="home"><a class="ib" id="bHome" href="../index.html">←</a><h1>Doctor FC's Mahjong House</h1></div>
+ <div class="home"><a class="ib" id="bHome" href="../index.html">← All games</a><h1>Doctor FC's Mahjong House</h1></div>
  <div class="menu"><button class="ib" id="bLang"></button><button class="ib" id="bHelp">?</button><button class="ib" id="bSet">⚙</button></div>
  <div class="panel" id="p-left"></div><div class="panel" id="p-top"></div><div class="panel" id="p-right"></div>
  <div id="well">
@@ -174,7 +177,7 @@ const save=()=>store.set({settings:S,match});
 
 // ---------- Text (English / 中文) ----------
 const TX={
-en:{lang:'中文',seat:{player:'You',right:'Right',top:'Across',left:'Left'},dealer:'Dealer',wall:'Tiles left',round:'Round',seatW:'wind',
+en:{lang:'中文',home:'← All games',seat:{player:'You',right:'Right',top:'Across',left:'Left'},dealer:'Dealer',wall:'Tiles left',round:'Round',seatW:'wind',
  wind:{'東':'East','南':'South','西':'West','北':'North'},
  discard:'Discard',next:'Next hand',results:'Results',view:'View table',close:'Close',pass:'Pass',chow:'Chow',pong:'Pong',kong:'Kong',hu:'Win',zimo:'Self-draw win',an:'Concealed kong',add:'Add to kong',tai:'tai',
  yourTurn:'Pick a tile, then tap it again to discard.',pickReady:'Green dot: discard it and you need just one more tile.',waiting:'You need',selfOnly:'self-draw only',wait:p=>`${p} is thinking…`,
@@ -186,7 +189,7 @@ en:{lang:'中文',seat:{player:'You',right:'Right',top:'Across',left:'Left'},dea
  set:{minTai:'Minimum tai to win',speed:'Opponent speed',speeds:['Slow','Normal','Fast'],rounds:'Game length',roundsO:['East round only','All four rounds'],hints:'Show hints',index:'Numbers and letters on tiles',sound:'Sound',lv:['Easy','Medium','Hard'],opp:'opponent'},
  restart:'Restart game',sure:'This clears all scores. Restart?',yes:'Yes, restart',keep:'Keep playing',help:'How to play',
  helpH:()=>`<p><b>Goal:</b> make four sets and a pair before the others do.</p><h3>Sets</h3><ul><li><b>Chow</b>: three in a row, same suit. Only from the player on your left.</li><li><b>Pong</b>: three of the same tile, from anyone.</li><li><b>Kong</b>: four of the same tile. You draw an extra tile.</li></ul><h3>Your turn</h3><p>Tap a tile to lift it, then tap again or press Discard. On a keyboard, use ← → and Enter.</p><h3>Tai (points)</h3><p>Your hand must be worth at least <b>${S.minTai} tai</b> to win. Ways to score:</p><table>${taiTable()}</table><p>Payment doubles with each tai. Whoever discards the winning tile pays double. On a self-draw, everyone pays double.</p>`},
-zh:{lang:'EN',seat:{player:'你',right:'下家',top:'对家',left:'上家'},dealer:'庄',wall:'余牌',round:'圈风',seatW:'',
+zh:{lang:'EN',home:'← 所有游戏',seat:{player:'你',right:'下家',top:'对家',left:'上家'},dealer:'庄',wall:'余牌',round:'圈风',seatW:'',
  wind:{'東':'东','南':'南','西':'西','北':'北'},
  discard:'打出',next:'下一局',results:'结算',view:'查看牌桌',close:'关闭',pass:'过',chow:'吃',pong:'碰',kong:'杠',hu:'胡',zimo:'自摸',an:'暗杠',add:'加杠',tai:'台',
  yourTurn:'点选一张牌，再点一次打出。',pickReady:'打出有绿点的牌即可听牌。',waiting:'听',selfOnly:'仅限自摸',wait:p=>`等待${p}…`,
@@ -448,7 +451,7 @@ function paint(){
  else if(G.wait){if(G.selfWin)btn(`${l.zimo} ${G.selfWin.tai}${zh?'':' '}${l.tai}`,'hu',()=>win('player',null,G.selfWin,G.lastDrawn));
   for(const k of G.selfKongs)btn(l[k.kind],'go',()=>doKong('player',k),[keyTile(k.key)]);
   btn(l.discard,'',playerDiscard).disabled=G.sel<0}
- $('bHome').title=zh?'所有游戏':'All games';$('bHome').setAttribute('aria-label',$('bHome').title);$('bLang').textContent=l.lang;$('bLang').setAttribute('aria-label',zh?'Switch to English':'切换到中文');$('bHelp').setAttribute('aria-label',l.help);$('bSet').setAttribute('aria-label',l.settings)}
+ $('bHome').textContent=l.home;$('bLang').textContent=l.lang;$('bLang').setAttribute('aria-label',zh?'Switch to English':'切换到中文');$('bHelp').setAttribute('aria-label',l.help);$('bSet').setAttribute('aria-label',l.settings)}
 function say(...m){G.log.unshift(m);G.log.length=Math.min(G.log.length,3);$('live').textContent=L().m[m[0]](...m.slice(1))}
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,4500)}
 
@@ -457,6 +460,7 @@ const D=$('dlg');let reopen=null;
 function dialog(fn){reopen=fn;D.replaceChildren();fn(D);if(!D.open)D.showModal();D.scrollTop=0}
 const closeD=()=>{reopen=null;D.close()};D.addEventListener('close',()=>reopen=null);
 function foot(...bs){const f=el('div','foot');for(const [t,c,fn] of bs){const b=el('button','btn '+c,t);b.onclick=fn;f.append(b)}D.append(f);return f}
+function homeLink(f){const a=el('a','btn',L().home);a.href='../index.html';f.prepend(a);return f}
 const cell=n=>`<td class="${n>0?'pos':n<0?'negv':''}">${n?delta(n):'–'}</td>`;
 function showResults(){if(!G.over)return;dialog(()=>{const l=L(),r=G.result,first=G.log.find(x=>['win','zimo','eight','draw'].includes(x[0]));
  D.append(el('h2','',l.m[first[0]](...first.slice(1))));
@@ -464,10 +468,10 @@ function showResults(){if(!G.over)return;dialog(()=>{const l=L(),r=G.result,firs
   const t=el('table');t.innerHTML=r.sc.items.map(([k,n,a])=>`<tr><td>${l.it[k](a)}</td><td>+${n}</td></tr>`).join('')+`<tr class="tot"><td>${l.total}${r.sc.raw>5?` (${l.capped})`:''}</td><td>${r.sc.tai} ${l.tai}</td></tr>`;D.append(t)}
  const t=el('table');t.innerHTML=`<tr>${l.pay.map(x=>`<th>${x}</th>`).join('')}</tr>`+SEATS.map(s=>{const tot=pl[s].bal-pl[s].start;return`<tr class="${s==='player'?'me':''}"><td>${nm(s)}</td>${cell(r.won[s])}${cell(tot-r.won[s])}${cell(tot)}<td>${money(pl[s].bal)}</td></tr>`}).join('');D.append(t);
  if(SEATS.some(s=>pl[s].bal-pl[s].start!==r.won[s])){const p=el('p','',l.bonusNote);p.style.cssText='font-size:12px;margin-top:6px';D.append(p)}
- foot([l.view,'no',closeD],[l.next,'',nextHand]).lastChild.autofocus=true})}
+ homeLink(foot([l.view,'no',closeD],[l.next,'',nextHand])).lastChild.autofocus=true})}
 function showFinal(){dialog(()=>{const l=L();D.append(el('h2','',l.final));const t=el('table');
  t.innerHTML=`<tr>${l.rank.map(x=>`<th>${x}</th>`).join('')}</tr>`+SEATS.slice().sort((a,b)=>pl[b].bal-pl[a].bal).map(s=>`<tr class="${s==='player'?'me':''}"><td>${1+SEATS.filter(x=>pl[x].bal>pl[s].bal).length}</td><td>${nm(s)}</td><td>${money(pl[s].bal)}</td></tr>`).join('');
- D.append(t);foot([l.newMatch,'',()=>{closeD();newMatch()}])})}
+ D.append(t);homeLink(foot([l.newMatch,'',()=>{closeD();newMatch()}]))})}
 function showHelp(){dialog(()=>{const l=L();D.append(el('h2','',l.help));const b=el('div');b.innerHTML=l.helpH();D.append(b);foot([l.close,'',closeD])})}
 function showSettings(){dialog(()=>{const l=L(),s=l.set;D.append(el('h2','',l.settings));
  const add=(lab,k,opts)=>{const r=el('label','set');r.append(el('span','',lab));let i;
