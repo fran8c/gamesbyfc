@@ -4,7 +4,7 @@
    Everything else (icons, fonts): use the saved copy, refresh in the background.
    When you add a game, add its folder to PAGES and bump VERSION. */
 
-var VERSION = 'gbfc-v9';
+var VERSION = 'gbfc-v10';
 var PAGES = [
   './',
   './velocity/',

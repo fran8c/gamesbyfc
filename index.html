@@ -645,6 +645,166 @@ body{
 .quote{color:var(--faint)}
 .sheet-box{background:#1e2257;border-color:rgba(255,194,74,.3)}
 
+/* =========================================================
+   SHORTER PAGE (24 Dec 2026)
+   Play button on the first screen, two small tiles per row on phones,
+   filters by type, sound in the top bar, "More from FC" side by side.
+   ========================================================= */
+/* top bar: the song button also invites you to turn the sound on */
+.theme-btn{height:44px;white-space:nowrap}
+.theme-btn.armed{border-color:var(--gold2);color:var(--gold2);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(255,194,74,.2)}}
+.theme-btn:focus-visible,.install:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.install{height:44px}
+@media (max-width:380px){#themeLbl{display:inline}}
+@media (max-width:559px){
+  .install span{display:none}
+  .install{padding:0 13px}
+  .top .wrap{gap:8px}
+  .brand{letter-spacing:.08em;gap:8px}
+  .now-playing-pill{display:none}
+}
+.top-actions{gap:8px}
+
+/* smaller sign, one line of intro */
+.hero{padding:22px 0 16px}
+.marquee{padding:24px clamp(18px,4vw,40px) 21px;border-radius:18px}
+.hero h1{font-size:clamp(28px,5.2vw,54px)}
+.marquee .kicker{margin-top:7px;font-size:clamp(10px,1.3vw,13px)}
+.lede{max-width:none;margin:20px auto 0;font-size:16px;line-height:1.5}
+@media (max-width:639px){
+  .hero{padding:16px 0 12px}
+  .marquee{padding:20px 18px 17px}
+  .lede{margin-top:16px}
+  .lede-more{display:none}
+}
+.facts-row{margin:0 0 16px}
+
+/* continue playing: the first row for returning players */
+.resume{max-width:none;margin:0 0 20px}
+body.returning .lede{display:none}
+.resume-h{font-family:var(--sign);font-weight:400;font-size:15px;letter-spacing:.03em;text-transform:none;color:#fff;margin-bottom:8px}
+.chip-link{border-width:2px}
+.chip-link:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+@media (max-width:639px){
+  .resume{margin-bottom:14px}
+  .resume-h{text-align:left}
+  .resume-list{flex-wrap:nowrap;justify-content:flex-start;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 6px}
+}
+
+/* featured */
+.featured-slot{margin-bottom:20px}
+@media (min-width:760px){
+  .featured-slot{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch}
+  .card--velocity.is-featured .pv-wrap{aspect-ratio:5/2}
+  .card--jam.is-featured .pv-wrap{aspect-ratio:auto;flex:1 1 auto;min-height:190px}
+  .card--jam.is-featured .body{flex:none}
+}
+@media (min-width:980px){
+  /* Velocity: words on the left, Play on the right, so the button is on the first screen */
+  .card--velocity.is-featured .body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:26px;align-content:start}
+  .card--velocity.is-featured .body > *{grid-column:1}
+  .card--velocity.is-featured .foot{grid-column:2;grid-row:1 / span 4;align-self:center;padding:0;margin:0}
+}
+.is-featured .desc{margin-top:0}
+.is-featured .marq{padding:9px 14px 8px}
+.card--velocity .marq{font-size:clamp(26px,3vw,34px)}
+.ticker{margin-bottom:36px}
+
+/* hall header */
+.hall-h{align-items:center}
+.surprise{display:inline-flex;align-items:center;gap:8px;color:#10122e;border-color:transparent;background:linear-gradient(135deg,var(--gold2),var(--coral))}
+.surprise svg{width:18px;height:18px;flex:none}
+@media (hover:hover){.surprise:not(.on):hover{border-color:#fff}}
+
+/* "Turn sideways" note and short Play label: phones only */
+.side-note,.cta-s{display:none}
+
+/* small tiles, two per row */
+@media (max-width:639px){
+  .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .filters{gap:8px 6px}
+  .flt{padding:0 12px}
+  .hall-h{gap:10px;margin-bottom:14px}
+  .games .card{border-radius:14px 14px 10px 10px}
+  .games .card:not(.card--soon) .marq{display:flex;align-items:center;justify-content:center;flex-direction:column;
+    min-height:44px;padding:5px 6px;font-size:13px;letter-spacing:.01em;line-height:1.1;-webkit-text-stroke:0;text-shadow:none;border-bottom:0}
+  .games .card--velocity .marq{font-size:21px}
+  .games .marq small{display:none}
+  .games .card:not(.card--soon) .pv-wrap{margin:7px 7px 0;border-width:4px;border-radius:9px;aspect-ratio:4/3}
+  .card:not(.card--soon) .body{padding:9px 9px 10px}
+  .games .card:not(.card--soon) .tag{border:0!important;background:none!important;box-shadow:none!important;padding:0;margin:0 0 9px;
+    font-size:12px;letter-spacing:.01em;text-transform:none;line-height:1.25;color:var(--tagc,var(--acc))!important}
+  .games .card--jam{--tagc:#0b6f67}
+  .games .card--velocity{--tagc:#0b6e62}
+  .card:not(.card--soon) .desc,.card:not(.card--soon) .facts,.card .save.show{display:none}
+  .games .card:not(.card--soon) .foot{padding:0}
+  .card:not(.card--soon) .cta{font:800 14px var(--sans);letter-spacing:.02em;text-transform:none;min-height:44px}
+  .games .card:not(.card--soon) .cta{width:100%;padding:0 8px}
+  .cta [data-cta]{display:none}
+  .cta-s{display:inline}
+  .badge{top:6px;left:6px;padding:4px 7px;font-size:10px;letter-spacing:.08em}
+  .side-note{display:block;position:absolute;left:0;right:0;bottom:0;z-index:2;padding:3px 4px;text-align:center;
+    font:700 11px var(--sans);color:#fff;background:rgba(5,8,28,.78)}
+  .stamp{display:none}
+
+  /* featured on a phone: Velocity full width, Just a Moment! as a slim card */
+  .featured-slot{gap:14px;margin-bottom:16px}
+  .card--velocity.is-featured .pv-wrap{aspect-ratio:2/1;margin:10px 10px 0;border-width:6px}
+  .card--velocity.is-featured .body{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px 13px}
+  .card.is-featured .tag{margin:0}
+  .card.is-featured .foot{margin:0;padding:0}
+  .card--velocity.is-featured .cta{font-size:17px;padding:0 26px}
+  .card--jam.is-featured{display:grid;grid-template-columns:46% minmax(0,1fr);grid-template-rows:auto 1fr}
+  .card--jam.is-featured .marq{grid-column:1 / -1}
+  .card--jam.is-featured .pv-wrap{margin:9px 0 9px 9px;border-width:5px;aspect-ratio:auto;min-height:128px}
+  .card--jam.is-featured .body{justify-content:center;align-items:flex-start;gap:9px;padding:9px 11px}
+  .card--jam.is-featured .facts{display:block;margin:0}
+  .card--jam.is-featured .facts li{display:none}
+  .card--jam.is-featured .facts li.dev{display:block;border:0;background:none;box-shadow:none;padding:0;font-size:12.5px;line-height:1.35}
+  .ticker{margin-bottom:26px}
+
+  /* next cabinet: one slim line */
+  .card--soon{grid-column:1 / -1}
+  .card--soon .pv-wrap,.card--soon .desc,.card--soon .tag{display:none}
+  .card--soon .body{flex-direction:row;align-items:center;justify-content:space-between;padding:12px 14px}
+  .card--soon .title{font-size:17px}
+  .card--soon .foot{margin:0;padding:0}
+  .card--soon .cta{min-height:36px;padding:0 12px;font-size:11px}
+}
+
+/* More from FC: two panels side by side */
+.more-fc{margin-top:clamp(40px,6vw,60px)}
+.more-grid{display:grid;gap:16px}
+.more-grid .gentle{margin:0;gap:14px 20px;align-content:space-between;border:3px solid transparent}
+.more-grid .fluff{border-color:#f08a72}
+.more-grid .gg-txt{flex:1 1 200px}
+.more-grid .gg-h{font-size:22px}
+.more-grid .fluff img{width:92px;height:92px}
+@media (min-width:860px){
+  .more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .more-grid .gg-cta{margin-top:4px}
+}
+@media (max-width:639px){
+  .more-grid .fluff img{width:72px;height:72px}
+  .more-grid .gg-d{font-size:15px}
+  .more-grid .gg-cta{width:100%;justify-content:center}
+}
+
+/* tidy-ups */
+.card--velocity.is-featured .tag{justify-self:start}
+.gg-h [lang=zh]{white-space:nowrap}
+body.returning .hero{padding-bottom:24px}
+@media (max-width:899px){.lede-more{display:none}}
+@media (min-width:640px){.card--soon .tag{border:0;background:none;padding:0}}
+@media (min-width:980px){body.returning .card--velocity.is-featured .pv-wrap{aspect-ratio:3/1}}
+@media (min-width:860px){.more-grid .gentle:not(.fluff) .gg-txt{flex-basis:100%}}
+@media (max-width:639px){
+  /* the workshop tile fills the last gap in the two-per-row hall */
+  .games .card--soon{grid-column:auto}
+  .games .card--soon .body{flex-direction:column;justify-content:center;gap:14px;text-align:center}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .tk-track{animation:none!important;transform:none!important}
@@ -661,20 +821,15 @@ body{
   <div class="wrap">
     <a class="brand" href="./" aria-label="Games by FC, home"><img src="favicon.svg" alt="" width="30" height="30"><span>GAMES BY <b>FC</b></span></a>
     <div class="top-actions">
-    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" title="Play the Games by FC theme song">
-      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="themeLbl">Theme</span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" title="Play the Games by FC theme song, Insert Coin">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="themeLbl">Sound</span>
     </button>
-    <button class="install" id="installBtn" type="button">
+    <button class="install" id="installBtn" type="button" aria-label="Install Games by FC">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-      Install
+      <span>Install</span>
     </button>
     </div>
   </div>
-</div>
-
-<div class="sound-invite" id="soundInvite" role="region" aria-label="Theme song">
-  <button type="button" id="inviteGo" class="si-go"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Tap for sound</button>
-  <button type="button" id="inviteNo" class="si-no" aria-label="No thanks, keep it quiet">✕</button>
 </div>
 
 <div class="now-playing-pill" id="nowPlaying" aria-live="polite">
@@ -688,17 +843,17 @@ body{
       <h1><span class="l1">GAMES</span> <span class="l2">BY FC</span></h1>
       <p class="kicker">Free · No download · No sign-up</p>
     </div>
-    <p class="lede">Little games for big grins. Make your first million, survive a day at the hospital, race the rings or raise a tribe.</p>
-    <ul class="facts-row">
-      <li id="gameCount">Games</li>
-      <li>Phone or computer</li>
-      <li>Progress saves on this device</li>
-    </ul>
+    <p class="lede">Little games for big grins.<span class="lede-more"> Make your first million, survive a day at the hospital, race the rings or raise a tribe.</span></p>
   </header>
 
   <section class="resume" id="resume" aria-labelledby="resumeH">
-    <p class="resume-h" id="resumeH">Jump back in</p>
+    <p class="resume-h" id="resumeH">Continue playing</p>
     <div class="resume-list" id="resumeList"></div>
+  </section>
+
+  <section aria-labelledby="featH">
+    <h2 id="featH" class="sr">Featured games</h2>
+    <div class="featured-slot" id="featured"></div>
   </section>
 
   <a class="ticker" id="ticker" href="#news" aria-label="What's new">
@@ -706,19 +861,16 @@ body{
     <span class="tk-view" aria-hidden="true"><span class="tk-track" id="tickerTrack"></span></span>
   </a>
 
-  <section aria-labelledby="featH">
-    <h2 id="featH" class="sr">Featured games</h2>
-    <div class="featured-slot" id="featured"></div>
-  </section>
-
   <section aria-labelledby="allH">
     <div class="sec-h hall-h">
       <h2 id="allH">The hall <span id="allCount"></span></h2>
       <div class="filters" role="group" aria-label="Show games">
         <button type="button" class="flt on" data-f="all" aria-pressed="true">All</button>
+        <button type="button" class="flt" data-f="arcade" aria-pressed="false">Arcade</button>
+        <button type="button" class="flt" data-f="table" aria-pressed="false">Table games</button>
+        <button type="button" class="flt" data-f="strategy" aria-pressed="false">Strategy</button>
         <button type="button" class="flt" data-f="quick" aria-pressed="false">Quick 5 minutes</button>
-        <button type="button" class="flt" data-f="long" aria-pressed="false">Longer play</button>
-        <button type="button" class="flt" data-f="phone" aria-pressed="false">Plays on phone</button>
+        <button type="button" class="flt surprise" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor"><circle cx="8" cy="8" r="1.7"/><circle cx="16" cy="8" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="8" cy="16" r="1.7"/><circle cx="16" cy="16" r="1.7"/></g></svg>Surprise me</button>
       </div>
     </div>
     <div class="games" id="games"></div>
@@ -746,10 +898,13 @@ body{
     <button type="button" class="flt news-more" id="newsMore" aria-expanded="false">Show more</button>
   </section>
 
+  <section class="more-fc" aria-labelledby="moreH">
+  <div class="sec-h"><h2 id="moreH">More from FC</h2></div>
+  <div class="more-grid">
   <a class="gentle fluff" href="https://fran8c.github.io/fluffpivot/">
     <img src="previews/biscuit.webp" width="104" height="104" alt="" loading="lazy">
     <span class="gg-txt">
-      <span class="gg-k">Also by FC · Webcomic</span>
+      <span class="gg-k">Webcomic</span>
       <span class="gg-h">FluffPivot Consulting</span>
       <span class="gg-d">An AI consultancy in Singapore that transforms nothing, except the cat’s job title. New strips every Tuesday, Friday and Sunday.</span>
     </span>
@@ -758,15 +913,22 @@ body{
 
   <a class="gentle" href="https://fran8c.github.io/gentlegames/">
     <span class="gg-txt">
-      <span class="gg-k">Also by FC</span>
+      <span class="gg-k">Calm activities</span>
       <span class="gg-h">Gentle Games · <span lang="zh">温和小游戏</span></span>
       <span class="gg-d">Calm, unhurried activities to enjoy with older loved ones and the people who care for them. No scores, no timers, in English and <span lang="zh">中文</span>.</span>
     </span>
     <span class="gg-cta">Visit Gentle Games <span aria-hidden="true">→</span></span>
   </a>
+  </div>
+  </section>
 </main>
 
 <footer class="wrap">
+  <ul class="facts-row">
+    <li id="gameCount">Games</li>
+    <li>Phone or computer</li>
+    <li>Progress saves on this device</li>
+  </ul>
   <div class="foot-row">
     <span>Games by FC</span><span class="sep">·</span>
     <span>Free to play</span><span class="sep">·</span>
@@ -804,7 +966,7 @@ var GAMES = [
     marq: '★ Velocity ★', marqSub: 'The ASEAN Hustle',
     stamp: 'Fiction.',
     tag: 'Build a startup',
-    len: 'long', phone: 'yes',
+    type: 'strategy', len: 'long', phone: 'yes',
     desc: 'Pitch investors, build the buzz and take your startup from city to city across ASEAN. Start small, dream big and see how far your hustle can go.',
     facts: ['Solo', 'Longer play', 'Phone ✓', 'Saves every city'],
     cta: 'Start the hustle'
@@ -813,7 +975,7 @@ var GAMES = [
     id: 'jam', name: 'Just a Moment!', href: 'just-a-moment/', theme: 'jam', preview: 'jam', featured: true,
     marq: 'Just a Moment!',
     tag: 'Run a hospital',
-    len: 'long', phone: 'small',
+    type: 'strategy', len: 'long', phone: 'small',
     desc: 'Build a hospital, cure some very strange patients and survive the paperwork.',
     facts: ['Solo', 'Longer play', 'Best on computer or tablet', 'Saves your hospital'],
     cta: 'Open the doors'
@@ -822,7 +984,7 @@ var GAMES = [
   {
     id: 'skyduel', name: 'SkyDuel', href: 'skyduel/', theme: 'skyduel', preview: 'skyduel',
     tag: 'Race the skies',
-    len: 'quick', phone: 'sideways',
+    type: 'arcade', len: 'quick', phone: 'sideways',
     desc: 'Thread glowing rings across Canyon Run, Cloud City and Neon City. Drift, draft and boost past the pack, win the Gold Cup and paint your plane your way.',
     facts: ['Quick 5 minutes', 'Phone: turn sideways', 'Race, Cup + Time Trial'],
     cta: 'Take off'
@@ -830,7 +992,7 @@ var GAMES = [
   {
     id: 'harvest', name: 'Harvest Tide', href: 'harvest-tide/', theme: 'harvest', preview: 'harvest',
     tag: 'Net the reef',
-    len: 'quick', phone: 'sideways',
+    type: 'arcade', len: 'quick', phone: 'sideways',
     desc: 'Two bright minutes on a glowing reef. Bounce shots, net whole schools and chain catches into Harvest Fever. Ride the Golden Tide and spin the Golden Koi wheel.',
     facts: ['Quick 5 minutes', 'Phone: turn sideways', '2-minute rounds'],
     cta: 'Cast off'
@@ -838,7 +1000,7 @@ var GAMES = [
   {
     id: 'timehole', name: 'Time Hole', href: 'time-hole/', theme: 'timehole', preview: 'timehole',
     tag: 'Dash through time',
-    len: 'quick', phone: 'yes',
+    type: 'arcade', len: 'quick', phone: 'yes',
     desc: 'Dive through time and keep your run alive. Grab the green cells to power up, aim for the Monster\'s red eye and see how far you can fly.',
     facts: ['Quick 5 minutes', 'Phone ✓', 'Daily run'],
     cta: 'Jump in'
@@ -846,7 +1008,7 @@ var GAMES = [
   {
     id: 'neon', name: 'Neon 3026', href: 'neon-3026/', theme: 'neon', preview: 'neon',
     tag: 'Blast the waves',
-    len: 'quick', phone: 'yes',
+    type: 'arcade', len: 'quick', phone: 'yes',
     desc: 'Chain combos, call in your wingmen and light up the sky. Every run makes you sharper — the Dreadnought is going down.',
     facts: ['Quick 5 minutes', 'Phone ✓', 'Top-10 scoreboard'],
     cta: 'Insert coin'
@@ -855,7 +1017,7 @@ var GAMES = [
     id: 'shaman', name: 'Shaman!', href: 'shaman/', theme: 'shaman', preview: 'shaman',
     marq: 'SHAMAN!',
     tag: 'Grow a tribe',
-    len: 'long', phone: 'yes',
+    type: 'strategy', len: 'long', phone: 'yes',
     desc: 'Raise huts, welcome new followers and cast spells that shape the land. From a tiny beginning, grow a tribe that thrives.',
     facts: ['Longer play', 'Phone ✓', 'Solo vs 1–3 tribes'],
     cta: 'Begin'
@@ -863,7 +1025,7 @@ var GAMES = [
   {
     id: 'pappies', name: 'Pappies Monopoly', href: 'pappies-monopoly/', theme: 'pappies', preview: 'pappies',
     tag: 'Buy up Singapore',
-    len: 'long', phone: 'yes',
+    type: 'table', len: 'long', phone: 'yes',
     desc: 'Buy your first HDB, grow a property empire and celebrate at the kopitiam. Roll the dice — your lucky break could be one turn away.',
     facts: ['Longer play', 'Phone ✓', '1–4 players, pass and play'],
     cta: 'Take a seat'
@@ -872,7 +1034,7 @@ var GAMES = [
     id: 'megawin', name: 'Lion City Megawin', href: 'lion-city-megawin/', theme: 'megawin', preview: 'megawin',
     badge: 'New',
     tag: 'Spin the city',
-    len: 'quick', phone: 'yes',
+    type: 'table', len: 'quick', phone: 'yes',
     desc: 'Line up hawker bowls, trains and hongbao, then watch the wins cascade. Every spin comes with its own breaking news.',
     facts: ['Quick 5 minutes', 'Phone ✓', 'Play coins only'],
     cta: 'Take a spin'
@@ -881,7 +1043,7 @@ var GAMES = [
     id: 'blackjack', name: '888 Blackjack', href: '888-blackjack/', theme: 'blackjack', preview: 'blackjack',
     badge: 'New',
     tag: 'Beat the dealer',
-    len: 'quick', phone: 'yes',
+    type: 'table', len: 'quick', phone: 'yes',
     desc: 'Take a seat at FC’s table. Split, double down and grow your stack, and watch for three 8s: they pay the Lucky 888 bonus.',
     facts: ['Quick 5 minutes', 'Phone ✓', 'Play chips only'],
     cta: 'Deal me in'
@@ -890,7 +1052,7 @@ var GAMES = [
     id: 'mahjong', name: 'Doctor FC’s Mahjong House', href: 'singapore-mahjong/', theme: 'mahjong', preview: 'mahjong',
     marq: 'Mahjong House', badge: 'New',
     tag: 'Win the table',
-    len: 'long', phone: 'yes',
+    type: 'table', len: 'long', phone: 'yes',
     desc: 'Pull up a chair at Doctor FC’s for Singapore mahjong. Draw, pong and chase your 台, in English or 中文.',
     facts: ['Longer play', 'Phone ✓', 'Solo vs 3 computer players'],
     cta: 'Shuffle up'
@@ -909,6 +1071,7 @@ var NEWS = [
   { date: '2026-12-24', html: '<b>Doctor FC’s Mahjong House is open.</b> Singapore mahjong against three computer players, in English or 中文. Plays on a phone or computer.' },
   { date: '2026-12-24', html: '<b>Lion City Megawin is open.</b> Spin a 9×9 grid of hawker bowls, trains and hongbao and watch the wins cascade. Play coins only, great on a phone, with its own getai part in “Insert Coin”.' },
   { date: '2026-12-24', html: '<b>888 Blackjack is dealt.</b> Beat the dealer, split your 8s and chase the Lucky 888 bonus. Play chips only, no real money.' },
+  { date: '2026-12-24', html: '<b>Quicker to find a game.</b> A shorter page, small game tiles on phones, filters by type and a “Surprise me” button.' },
   { date: '2026-12-24', html: '<b>Pappies Monopoly gets a kopitiam makeover.</b> A fresh new board, clearer property cards, and you can now continue a game you left halfway.' },
   { date: '2026-11-26', html: '<b>Just a Moment! opens its doors.</b> Build your own hospital and survive the paperwork. Best on a computer or tablet.' },
   { date: '2026-11-26', html: '<b>A fresh look for the arcade.</b> New colours, a lit-up sign, filters to find a quick game, and a “please hold” part for the theme song.' },
@@ -918,7 +1081,7 @@ var NEWS = [
   { date: '2026-11-19', html: '<b>Harvest Tide is here.</b> A fish shooter on a glowing reef. Net whole schools, spin the Golden Koi wheel, beat your best. Hold your phone sideways.' },
   { date: '2026-11-19', html: '<b>The theme song grows.</b> “Insert Coin” has a sixth part — a reef calypso for Harvest Tide.' },
   { date: '2026-10-31', html: '<b>Time Hole is here.</b> A 3D dash through a wormhole where every shot counts. The tutorial gets you flying in a minute.' },
-  { date: '2026-10-31', html: '<b>A theme song.</b> Tap <b>Theme</b> at the top for “Insert Coin” — one tune played in the style of each game.' },
+  { date: '2026-10-31', html: '<b>A theme song.</b> Tap <b>Sound</b> at the top for “Insert Coin” — one tune played in the style of each game.' },
   { date: '2026-10-31', html: '<b>New arcade hall.</b> Gameplay previews, how each game plays at a glance, and your saved progress right on the cards.' },
   { date: '2026-10-31', html: '<b>Install it.</b> Add Games by FC to your home screen and play offline after your first visit.' },
   { date: '2026-10-31', html: '<b>Easier to get around.</b> Every game now has a link back to the arcade.' }
@@ -1038,20 +1201,21 @@ var RESUME_DOT = { mahjong: '#9be15d', jam: '#ff5d8f', velocity: '#fbbf24', papp
 /* ---------- build cards ---------- */
 function cardHTML(g) {
   return '' +
-    '<a class="card card--' + g.theme + (g.featured ? ' is-featured' : '') + '" href="' + g.href + '" data-id="' + g.id + '" data-len="' + g.len + '" data-phone="' + g.phone + '">' +
+    '<a class="card card--' + g.theme + (g.featured ? ' is-featured' : '') + '" href="' + g.href + '" data-id="' + g.id + '" data-len="' + g.len + '" data-type="' + g.type + '">' +
       '<h3 class="marq">' + esc(g.marq || g.name) + (g.marqSub ? '<small>' + esc(g.marqSub) + '</small>' : '') + '</h3>' +
       '<div class="pv-wrap" aria-hidden="true">' +
         '<canvas class="pv" data-pv="' + g.preview + '"></canvas>' +
         (g.badge ? '<span class="badge">' + esc(g.badge) + '</span>' : '') +
         (g.stamp ? '<span class="stamp">' + esc(g.stamp) + '</span>' : '') +
+        (g.phone === 'sideways' ? '<span class="side-note">Turn phone sideways</span>' : '') +
       '</div>' +
       '<div class="body">' +
         '<span class="tag">' + esc(g.tag) + '</span>' +
         '<p class="desc">' + esc(g.desc) + '</p>' +
-        '<ul class="facts" aria-label="How it plays">' + g.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+        '<ul class="facts" aria-label="How it plays">' + g.facts.map(function (f) { return '<li' + (/^Best on/.test(f) ? ' class="dev"' : '') + '>' + esc(f) + '</li>'; }).join('') + '</ul>' +
         '<p class="save" data-save></p>' +
         '<div class="foot">' +
-          '<span class="cta"><span data-cta>' + esc(g.cta) + '</span> <span class="arrow" aria-hidden="true">→</span></span>' +
+          '<span class="cta"><span data-cta>' + esc(g.cta) + '</span><span class="cta-s" data-cta-s>Play</span> <span class="arrow" aria-hidden="true">→</span></span>' +
         '</div>' +
       '</div>' +
     '</a>';
@@ -1078,7 +1242,9 @@ function build() {
   var fEl = $('#featured');
   if (feats.length) fEl.innerHTML = feats.map(cardHTML).join('');
   else fEl.parentNode.style.display = 'none';
-  $('#games').innerHTML = rest.map(cardHTML).join('') + (COMING_SOON ? soonHTML(COMING_SOON) : '');
+  // the featured games also sit in the hall as normal tiles, shown only when a filter is on
+  var again = feats.map(function (g) { var o = {}; for (var k in g) o[k] = g[k]; o.featured = false; return cardHTML(o).replace('<a class="card', '<a hidden data-again class="card'); });
+  $('#games').innerHTML = again.join('') + rest.map(cardHTML).join('') + (COMING_SOON ? soonHTML(COMING_SOON) : '');
 
   var n = GAMES.length;
   $('#gameCount').textContent = n + (n === 1 ? ' game' : ' games');
@@ -1113,41 +1279,46 @@ function hallCount() {
   $('#allCount').textContent = '· ' + shown + (all ? ' more cabinets' : (shown === 1 ? ' cabinet' : ' cabinets'));
 }
 
-/* hall filters */
+/* hall filters: by type of game, or quick games only */
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.flt[data-f]');
   if (!b) return;
   var f = b.dataset.f;
   document.querySelectorAll('.flt[data-f]').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   document.querySelectorAll('#games .card[data-id]').forEach(function (c) {
-    var ok = f === 'all' || (f === 'quick' && c.dataset.len === 'quick') || (f === 'long' && c.dataset.len === 'long') ||
-      (f === 'phone' && (c.dataset.phone === 'yes' || c.dataset.phone === 'sideways'));
-    c.hidden = !ok;
+    c.hidden = f === 'all' ? c.hasAttribute('data-again') : !(f === 'quick' ? c.dataset.len === 'quick' : c.dataset.type === f);
   });
+  var soon = document.querySelector('#games .card--soon');
+  if (soon) soon.hidden = f !== 'all';
   hallCount();
   window.dispatchEvent(new Event('resize'));
+});
+
+/* Surprise me: opens a random game, never the same one twice in a row.
+   Just a Moment! is left out on phones because it is too small to play there. */
+$('#surprise').addEventListener('click', function () {
+  var small = Math.min(screen.width, screen.height) < 600, last = '';
+  try { last = sessionStorage.getItem('gamesbyfc.surprise') || ''; } catch (e) {}
+  var pool = GAMES.filter(function (g) { return g.id !== last && !(small && g.phone === 'small'); });
+  var g = pool[Math.floor(Math.random() * pool.length)];
+  try { sessionStorage.setItem('gamesbyfc.surprise', g.id); } catch (e) {}
+  document.querySelector('.card[data-id="' + g.id + '"]').click();   // a real card click, so visitor stats count it
 });
 
 /* Fill in saved progress. Runs again when you come back from a game. */
 function refreshProgress() {
   var resume = [];
   GAMES.forEach(function (g) {
-    var card = document.querySelector('.card[data-id="' + g.id + '"]');
-    if (!card) return;
     var p = PROGRESS[g.id] ? PROGRESS[g.id]() : null;
-    var save = $('[data-save]', card), cta = $('[data-cta]', card);
-    if (p) {
-      save.textContent = p.line;
-      save.classList.add('show');
-      if (p.cta) cta.textContent = p.cta;
-      else cta.textContent = g.cta;
-      card.setAttribute('href', p.href || g.href);
-      if (p.resume) resume.push({ g: g, label: p.cta || 'Play', note: p.resume, href: p.href || g.href });
-    } else {
-      save.classList.remove('show');
-      cta.textContent = g.cta;
-      card.setAttribute('href', g.href);
-    }
+    document.querySelectorAll('.card[data-id="' + g.id + '"]').forEach(function (card) {
+      var save = $('[data-save]', card);
+      save.textContent = p ? p.line : '';
+      save.classList.toggle('show', !!p);
+      $('[data-cta]', card).textContent = (p && p.cta) || g.cta;
+      $('[data-cta-s]', card).textContent = p && p.cta ? 'Continue' : 'Play';
+      card.setAttribute('href', (p && p.href) || g.href);
+    });
+    if (p && p.resume) resume.push({ g: g, note: p.resume, href: p.href || g.href });
   });
   var box = $('#resume'), list = $('#resumeList');
   if (resume.length) {
@@ -1158,6 +1329,7 @@ function refreshProgress() {
     }).join('');
     box.classList.add('show');
   } else box.classList.remove('show');
+  document.body.classList.toggle('returning', resume.length > 0);
 }
 
 build();
@@ -2387,13 +2559,12 @@ var Theme = (function () {
     document.querySelectorAll('.card.now-playing').forEach(function (c) { c.classList.remove('now-playing'); });
     if (!part) return;
     label.textContent = part.name;
-    var card = document.querySelector('.card[data-id="' + part.id + '"]');
-    if (card) card.classList.add('now-playing');
+    document.querySelectorAll('.card[data-id="' + part.id + '"]').forEach(function (c) { c.classList.add('now-playing'); });
   }
   function ui(on) {
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.classList.toggle('on', on);
-    $('#themeLbl').textContent = on ? 'Playing' : 'Theme';
+    $('#themeLbl').textContent = on ? 'Playing' : 'Sound';
     pill.classList.toggle('show', on);
     if (!on) mark(null);
   }
@@ -2408,24 +2579,23 @@ var Theme = (function () {
 
   /* Browsers block sound until the visitor taps, clicks or presses a key.
      So: try to play straight away (some browsers allow it for returning visitors),
-     otherwise start on the first tap anywhere, and show a "Tap for sound" invite.
+     otherwise start on the first tap anywhere, and the button in the top bar says "Tap for sound".
      Taps on a game card are skipped, since those leave the page.
      If someone stopped the song before, leave them in peace. */
-  var invite = $('#soundInvite');
   var pref = null;
   try { pref = localStorage.getItem(KEY); } catch (e) {}
   var armed = pref !== '0';
 
-  function hideInvite() { invite.classList.remove('show'); }
+  function invite(on) { btn.classList.toggle('armed', on); if (!Theme.isPlaying()) $('#themeLbl').textContent = on ? 'Tap for sound' : 'Sound'; }
   function disarm() {
-    armed = false; hideInvite();
+    armed = false; invite(false);
     document.removeEventListener('click', onTap, true);
     document.removeEventListener('touchstart', onTouchStart, true);
     document.removeEventListener('touchend', onTouchEnd, true);
     document.removeEventListener('keydown', onKey, true);
   }
   function go() { if (!armed) return; disarm(); if (!Theme.isPlaying()) setOn(true); }
-  function skip(el) { return el && el.closest && (el.closest('a') || el.closest('button') || el.closest('#soundInvite')); }
+  function skip(el) { return el && el.closest && (el.closest('a') || el.closest('button')); }
   function onTap(e) { if (!skip(e.target)) go(); }
   var tx = 0, ty = 0;
   function onTouchStart(e) { var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }
@@ -2441,10 +2611,8 @@ var Theme = (function () {
     document.addEventListener('touchstart', onTouchStart, { capture: true, passive: true });
     document.addEventListener('touchend', onTouchEnd, true);
     document.addEventListener('keydown', onKey, true);
-    $('#inviteGo').addEventListener('click', function () { go(); });
-    $('#inviteNo').addEventListener('click', function () { disarm(); try { localStorage.setItem(KEY, '0'); } catch (e) {} });
     if (Theme.canAutoplay()) go();
-    else setTimeout(function () { if (armed && !Theme.isPlaying()) invite.classList.add('show'); }, 900);
+    else invite(true);
   }
   btn.addEventListener('click', function () { if (armed) disarm(); }, true);
   // Pause when the page is hidden or when leaving for a game.
