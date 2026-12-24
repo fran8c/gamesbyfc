@@ -9,6 +9,7 @@
      visitor-returning         came back on another day (counted once per day)
      play-<game>               clicked a game on the landing page
      out-gentlegames           clicked the Gentle Games panel
+     out-fluffpivot            clicked the FluffPivot panel
      time-<game>-<range>       time spent in a game (sent when the player leaves or switches away)
 */
 (function () {
@@ -23,7 +24,8 @@
     'time-hole': 'Time Hole',
     'neon-3026': 'Neon 3026',
     'shaman': 'Shaman!',
-    'pappies-monopoly': 'Pappies Monopoly'
+    'pappies-monopoly': 'Pappies Monopoly',
+    'singapore-mahjong': 'Doctor FC’s Mahjong House'
   };
 
   // Don't count testing on your own computer
@@ -80,6 +82,7 @@
       if (!a) return;
       var url;
       try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+      if (/fluffpivot/.test(url.pathname)) { send('out-fluffpivot', 'Clicked FluffPivot'); return; }
       if (/gentlegames/.test(url.pathname)) { send('out-gentlegames', 'Clicked Gentle Games'); return; }
       if (url.origin !== location.origin) return;
       var g = folderOf(url.pathname);

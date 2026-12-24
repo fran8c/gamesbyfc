@@ -1,7 +1,7 @@
 {
   "name": "Games by FC",
   "short_name": "Games by FC",
-  "description": "Free browser games by FC: Velocity, Just a Moment!, Lion City Megawin, 888 Blackjack, SkyDuel, Harvest Tide, Time Hole, Neon 3026, Shaman! and Pappies Monopoly.",
+  "description": "Free browser games by FC: Velocity, Just a Moment!, SkyDuel, Harvest Tide, Time Hole, Neon 3026, Shaman!, Pappies Monopoly, Lion City Megawin, 888 Blackjack and Doctor FC’s Mahjong House.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -38,14 +38,6 @@
       "url": "just-a-moment/"
     },
     {
-      "name": "Lion City Megawin",
-      "url": "lion-city-megawin/"
-    },
-    {
-      "name": "888 Blackjack",
-      "url": "888-blackjack/"
-    },
-    {
       "name": "SkyDuel",
       "url": "skyduel/"
     },
@@ -68,6 +60,18 @@
     {
       "name": "Pappies Monopoly",
       "url": "pappies-monopoly/"
+    },
+    {
+      "name": "Lion City Megawin",
+      "url": "lion-city-megawin/"
+    },
+    {
+      "name": "888 Blackjack",
+      "url": "888-blackjack/"
+    },
+    {
+      "name": "Doctor FC’s Mahjong House",
+      "url": "singapore-mahjong/"
     }
   ]
 }

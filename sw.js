@@ -4,7 +4,7 @@
    Everything else (icons, fonts): use the saved copy, refresh in the background.
    When you add a game, add its folder to PAGES and bump VERSION. */
 
-var VERSION = 'gbfc-v8';
+var VERSION = 'gbfc-v9';
 var PAGES = [
   './',
   './velocity/',
@@ -15,7 +15,8 @@ var PAGES = [
   './harvest-tide/',
   './skyduel/',
   './888-blackjack/',
-  './lion-city-megawin/'
+  './lion-city-megawin/',
+  './singapore-mahjong/'
   // just-a-moment/ has its own offline worker (and is 3 MB), so it isn't pre-saved here
 ];
 var ASSETS = [
@@ -24,7 +25,8 @@ var ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
-  './previews/just-a-moment.json'
+  './previews/just-a-moment.json',
+  './previews/biscuit.webp'
 ];
 
 self.addEventListener('install', function (e) {

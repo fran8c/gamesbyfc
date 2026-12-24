@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Games by FC — The Arcade</title>
-<meta name="description" content="Free browser games by FC: Velocity, Just a Moment!, Lion City Megawin, 888 Blackjack, SkyDuel, Harvest Tide, Time Hole, Neon 3026, Shaman! and Pappies Monopoly. No download, no sign-up. Play on your phone or computer.">
+<meta name="description" content="Free browser games by FC: Velocity, Just a Moment!, SkyDuel, Harvest Tide, Time Hole, Neon 3026, Shaman!, Pappies Monopoly, Lion City Megawin, 888 Blackjack and Doctor FC’s Mahjong House. No download, no sign-up. Play on your phone or computer.">
 <meta name="theme-color" content="#2b2d6e">
 <meta name="color-scheme" content="dark">
 
@@ -225,21 +225,13 @@ h1 .l2{background:linear-gradient(100deg,#7ef9ff 0%,#38bdf8 32%,#c084fc 58%,#ff3
 
 /* ---------- PAPPIES ---------- */
 .card--pappies{
-  background:
-    radial-gradient(130% 100% at 100% 0%,rgba(236,72,153,.16),transparent 55%),
-    radial-gradient(100% 80% at 0% 100%,rgba(56,189,248,.13),transparent 60%),
-    linear-gradient(180deg,#111a2e 0%,#0b1220 100%);
-  border:1px solid rgba(56,189,248,.25);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 26px 50px -26px rgba(0,0,0,.9);
-  --fade:#111a2e;--chip-fg:#bfe6ff;--chip-bg:rgba(56,189,248,.08);--chip-bd:rgba(56,189,248,.26)}
-.card--pappies .tag{color:#7dd3fc;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3)}
-.card--pappies .title{letter-spacing:.02em}
-.card--pappies .title .a{color:#fff;text-shadow:0 0 16px rgba(244,114,182,.85),0 0 38px rgba(236,72,153,.5)}
-.card--pappies .title .b{color:#fff;text-shadow:0 0 14px rgba(34,211,238,.85),0 0 34px rgba(34,211,238,.45)}
-.card--pappies .subtitle{color:#9fb0cf}
-.card--pappies .cta{color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 6px 22px -6px rgba(219,39,119,.55)}
-@media (hover:hover){.card--pappies:hover{transform:translateY(-5px);border-color:rgba(56,189,248,.6);box-shadow:0 34px 64px -26px rgba(0,0,0,.95),0 0 44px -8px rgba(56,189,248,.4)}
-  .card--pappies:hover .cta{filter:brightness(1.1)}}
+  background:#fbf5e6;color:#33241a;
+  box-shadow:0 26px 50px -26px rgba(0,0,0,.9);
+  --fade:#fbf5e6;--chip-fg:#1d5a4b;--chip-bg:#fffdf6;--chip-bd:#a9c4b8;--save:#1d5a4b}
+.card--pappies .desc{color:#5a4636;font-weight:600}
+.card--pappies .cta{color:#fff;background:#c4382a;border-radius:12px;box-shadow:0 4px 0 #8b2118}
+@media (hover:hover){.card--pappies:hover{transform:translateY(-5px);box-shadow:0 34px 64px -26px rgba(0,0,0,.95),0 0 44px -8px rgba(80,190,150,.45)}
+  .card--pappies:hover .cta{filter:brightness(1.08)}}
 
 /* ---------- SHAMAN ---------- */
 .card--shaman{
@@ -557,7 +549,17 @@ body{
 .card--timehole{--acc:#c77dff;border:3px solid #c77dff}
 .card--neon{--acc:#7ef9ff;border:3px solid #7ef9ff}
 .card--shaman{--acc:#7fe0ff;border:3px solid #7fe0ff}
-.card--pappies{--acc:#f472b6;border:3px solid #f472b6}
+.card--pappies{--acc:#1f7a5c;border:3px solid #1f7a5c}
+.card--pappies .marq{color:#fffdf6;background:#1f7a5c}
+.card--mahjong{--acc:#9be15d;border:3px solid #9be15d;
+  background:radial-gradient(110% 80% at 50% 0%,rgba(92,180,96,.32),transparent 60%),linear-gradient(180deg,#1d5a33 0%,#0d2f1b 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 26px 50px -26px rgba(0,0,0,.95);
+  --fade:#174a2a;--chip-fg:#fffdf0;--chip-bg:rgba(255,255,255,.08);--chip-bd:rgba(255,255,255,.24);--save:#ffe08a}
+.card--mahjong .badge{background:#c4232b;color:#fff;border-color:#ffcf4a}
+.card--mahjong .desc{color:#d6e8d4}
+.card--mahjong .cta{color:#143d23;background:linear-gradient(180deg,#ffe58f,#ffc83d);border-radius:12px;box-shadow:0 5px 0 #9a6d10}
+@media (hover:hover){.card--mahjong:hover{transform:translateY(-5px);box-shadow:0 34px 64px -26px rgba(0,0,0,.98),0 0 44px -8px rgba(155,225,93,.45)}
+  .card--mahjong:hover .cta{filter:brightness(1.06)}}
 
 /* Velocity keeps its comic look */
 .card--velocity{--acc:var(--red)}
@@ -619,6 +621,16 @@ body{
 .gentle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;
   margin:clamp(44px,7vw,72px) 0 0;padding:clamp(22px,3vw,30px) clamp(20px,3vw,34px);
   border-radius:18px;background:#fff;color:#1b2a41;text-decoration:none;font-family:var(--sans)}
+/* FluffPivot: FC's webcomic, in its own navy and coral */
+.fluff{background:#16213a;color:#fff;border:3px solid #f08a72}
+.fluff .gg-k{color:#ffc2b3}
+.fluff .gg-h{color:#fff}
+.fluff .gg-d{color:#d7ddea}
+.fluff .gg-cta{background:#f08a72;color:#16213a}
+.fluff img{flex:none;width:104px;height:104px;border-radius:50%;background:#fff;object-fit:cover}
+.fluff .gg-txt{flex-basis:300px}
+.fluff + .gentle{margin-top:20px}
+@media (hover:hover){.gentle.fluff:hover .gg-cta{background:#ffc2b3}}
 .gentle:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
 .gg-txt{flex:1 1 380px;display:block}
 .gg-k{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4a5a70}
@@ -716,14 +728,15 @@ body{
     <ul>
       <li><a href="velocity/">Velocity: The ASEAN Hustle</a></li>
       <li><a href="just-a-moment/">Just a Moment!</a></li>
-      <li><a href="lion-city-megawin/">Lion City Megawin</a></li>
-      <li><a href="888-blackjack/">888 Blackjack</a></li>
       <li><a href="skyduel/">SkyDuel</a></li>
       <li><a href="harvest-tide/">Harvest Tide</a></li>
       <li><a href="time-hole/">Time Hole</a></li>
       <li><a href="neon-3026/">Neon 3026</a></li>
       <li><a href="shaman/">SHAMAN! A Tiny Beginning</a></li>
       <li><a href="pappies-monopoly/">Pappies Monopoly</a></li>
+      <li><a href="lion-city-megawin/">Lion City Megawin</a></li>
+      <li><a href="888-blackjack/">888 Blackjack</a></li>
+      <li><a href="singapore-mahjong/">Doctor FC’s Mahjong House</a></li>
     </ul>
   </noscript>
 
@@ -732,6 +745,16 @@ body{
     <ol id="newsList"></ol>
     <button type="button" class="flt news-more" id="newsMore" aria-expanded="false">Show more</button>
   </section>
+
+  <a class="gentle fluff" href="https://fran8c.github.io/fluffpivot/">
+    <img src="previews/biscuit.webp" width="104" height="104" alt="" loading="lazy">
+    <span class="gg-txt">
+      <span class="gg-k">Also by FC · Webcomic</span>
+      <span class="gg-h">FluffPivot Consulting</span>
+      <span class="gg-d">An AI consultancy in Singapore that transforms nothing, except the cat’s job title. New strips every Tuesday, Friday and Sunday.</span>
+    </span>
+    <span class="gg-cta">Read the comic <span aria-hidden="true">→</span></span>
+  </a>
 
   <a class="gentle" href="https://fran8c.github.io/gentlegames/">
     <span class="gg-txt">
@@ -795,25 +818,7 @@ var GAMES = [
     facts: ['Solo', 'Longer play', 'Best on computer or tablet', 'Saves your hospital'],
     cta: 'Open the doors'
   },
-  /* ---- The hall: newest upload first. Add new games at the top of this part. ---- */
-  {
-    id: 'megawin', name: 'Lion City Megawin', href: 'lion-city-megawin/', theme: 'megawin', preview: 'megawin',
-    badge: 'New',
-    tag: 'Spin the city',
-    len: 'quick', phone: 'yes',
-    desc: 'Line up hawker bowls, trains and hongbao, then watch the wins cascade. Every spin comes with its own breaking news.',
-    facts: ['Quick 5 minutes', 'Phone ✓', 'Play coins only'],
-    cta: 'Take a spin'
-  },
-  {
-    id: 'blackjack', name: '888 Blackjack', href: '888-blackjack/', theme: 'blackjack', preview: 'blackjack',
-    badge: 'New',
-    tag: 'Beat the dealer',
-    len: 'quick', phone: 'yes',
-    desc: 'Take a seat at FC’s table. Split, double down and grow your stack, and watch for three 8s: they pay the Lucky 888 bonus.',
-    facts: ['Quick 5 minutes', 'Phone ✓', 'Play chips only'],
-    cta: 'Deal me in'
-  },
+  /* ---- The hall: in Joyce's chosen order (24 Dec 2026), three to a row on a computer. ---- */
   {
     id: 'skyduel', name: 'SkyDuel', href: 'skyduel/', theme: 'skyduel', preview: 'skyduel',
     tag: 'Race the skies',
@@ -862,6 +867,33 @@ var GAMES = [
     desc: 'Buy your first HDB, grow a property empire and celebrate at the kopitiam. Roll the dice — your lucky break could be one turn away.',
     facts: ['Longer play', 'Phone ✓', '1–4 players, pass and play'],
     cta: 'Take a seat'
+  },
+  {
+    id: 'megawin', name: 'Lion City Megawin', href: 'lion-city-megawin/', theme: 'megawin', preview: 'megawin',
+    badge: 'New',
+    tag: 'Spin the city',
+    len: 'quick', phone: 'yes',
+    desc: 'Line up hawker bowls, trains and hongbao, then watch the wins cascade. Every spin comes with its own breaking news.',
+    facts: ['Quick 5 minutes', 'Phone ✓', 'Play coins only'],
+    cta: 'Take a spin'
+  },
+  {
+    id: 'blackjack', name: '888 Blackjack', href: '888-blackjack/', theme: 'blackjack', preview: 'blackjack',
+    badge: 'New',
+    tag: 'Beat the dealer',
+    len: 'quick', phone: 'yes',
+    desc: 'Take a seat at FC’s table. Split, double down and grow your stack, and watch for three 8s: they pay the Lucky 888 bonus.',
+    facts: ['Quick 5 minutes', 'Phone ✓', 'Play chips only'],
+    cta: 'Deal me in'
+  },
+  {
+    id: 'mahjong', name: 'Doctor FC’s Mahjong House', href: 'singapore-mahjong/', theme: 'mahjong', preview: 'mahjong',
+    marq: 'Mahjong House', badge: 'New',
+    tag: 'Win the table',
+    len: 'long', phone: 'yes',
+    desc: 'Pull up a chair at Doctor FC’s for Singapore mahjong. Draw, pong and chase your 台, in English or 中文.',
+    facts: ['Longer play', 'Phone ✓', 'Solo vs 3 computer players'],
+    cta: 'Shuffle up'
   }
 ];
 
@@ -874,8 +906,10 @@ var COMING_SOON = {
 
 /* Newest first. */
 var NEWS = [
+  { date: '2026-12-24', html: '<b>Doctor FC’s Mahjong House is open.</b> Singapore mahjong against three computer players, in English or 中文. Plays on a phone or computer.' },
   { date: '2026-12-24', html: '<b>Lion City Megawin is open.</b> Spin a 9×9 grid of hawker bowls, trains and hongbao and watch the wins cascade. Play coins only, great on a phone, with its own getai part in “Insert Coin”.' },
   { date: '2026-12-24', html: '<b>888 Blackjack is dealt.</b> Beat the dealer, split your 8s and chase the Lucky 888 bonus. Play chips only, no real money.' },
+  { date: '2026-12-24', html: '<b>Pappies Monopoly gets a kopitiam makeover.</b> A fresh new board, clearer property cards, and you can now continue a game you left halfway.' },
   { date: '2026-11-26', html: '<b>Just a Moment! opens its doors.</b> Build your own hospital and survive the paperwork. Best on a computer or tablet.' },
   { date: '2026-11-26', html: '<b>A fresh look for the arcade.</b> New colours, a lit-up sign, filters to find a quick game, and a “please hold” part for the theme song.' },
   { date: '2026-11-21', html: '<b>SkyDuel takes off.</b> A 3D air race through glowing rings on three tracks. Win the cups, beat your best time and paint your plane in the Garage. Hold your phone sideways.' },
@@ -933,7 +967,17 @@ var PROGRESS = {
     if (runs && runs.length) return { line: 'Your best · USD ' + fmt(runs[0].total) + ' (' + runs[0].round + ')' };
     return null;
   },
+  mahjong: function () {
+    var d = readJSON('fc-mahjong-v2'), m = d && d.match;
+    if (!m || !m.bal) return null;
+    var b = m.bal.player || 0, wind = { '東': 'East', '南': 'South', '西': 'West', '北': 'North' }[m.roundWind] || 'East';
+    var moved = m.over || m.rot || m.roundWind !== '東' || Object.keys(m.bal).some(function (k) { return m.bal[k]; });
+    if (!moved) return null; // opened but not played yet
+    return { line: wind + ' round · ' + (b > 0 ? 'up $' + fmt(b) : b < 0 ? 'down $' + fmt(-b) : 'even'), cta: 'Back to the table', resume: wind + ' round' };
+  },
   pappies: function () {
+    var g = readJSON('pappies-monopoly-save');
+    if (g && g.players && g.players.length > 1) return { line: 'Game in progress · round ' + ((g.rounds || 0) + 1), cta: 'Continue game', resume: 'Round ' + ((g.rounds || 0) + 1) };
     var r = readJSON('pappies-monopoly-record');
     if (r && r.played) return { line: 'Played ' + r.played + ' · Won ' + (r.won || 0) };
     return null;
@@ -989,7 +1033,7 @@ var PROGRESS = {
   }
 };
 
-var RESUME_DOT = { jam: '#ff5d8f', velocity: '#fbbf24', pappies: '#ec4899', shaman: '#7fe0ff', neon: '#ff3ec8', timehole: '#3dffa8', harvest: '#FFC93C', skyduel: '#ffb347', blackjack: '#6fdc9c', megawin: '#ffc62e' };
+var RESUME_DOT = { mahjong: '#9be15d', jam: '#ff5d8f', velocity: '#fbbf24', pappies: '#e2574a', shaman: '#7fe0ff', neon: '#ff3ec8', timehole: '#3dffa8', harvest: '#FFC93C', skyduel: '#ffb347', blackjack: '#6fdc9c', megawin: '#ffc62e' };
 
 /* ---------- build cards ---------- */
 function cardHTML(g) {
@@ -1129,6 +1173,72 @@ var TAU = Math.PI * 2;
 function rnd(a, b) { return a + Math.random() * (b - a); }
 
 var PREVIEWS = {
+  /* Doctor FC's Mahjong House: draw a tile, discard it, then call "Pong!" on a red dragon */
+  mahjong: (function () {
+    var HAND = ['m3', 'm4', 'm5', 'd2', 'd5', 'b3', 'b6', 'wN', 'gR', 'gR'];
+    var NUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+    var CJK = '"Noto Serif SC","Songti SC","STSong","SimSun","Noto Sans SC","PingFang SC","Microsoft YaHei",serif';
+    var PIP = { 1: [[0, 0]], 2: [[0, -1], [0, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [0, -1], [1, -1], [-1, 1], [0, 1], [1, 1]] };
+    function box(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+    // one tile, centred on (x, y), tw wide
+    function tile(c, k, x, y, tw, rot) {
+      var th = tw * 1.36, n = +k[1];
+      c.save(); c.translate(x, y); if (rot) c.rotate(rot);
+      c.fillStyle = '#12693c'; box(c, -tw / 2, -th / 2 + tw * .1, tw, th, tw * .13); c.fill();
+      c.fillStyle = '#fffdf3'; box(c, -tw / 2, -th / 2, tw, th, tw * .13); c.fill();
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      function ch(s, col, yy, z) { c.fillStyle = col; c.font = '700 ' + tw * z + 'px ' + CJK; c.fillText(s, 0, yy); }
+      if (k[0] === 'm') { ch(NUM[n], '#1f3a7a', -th * .2, .46); ch('萬', '#c4232b', th * .2, .5); }
+      else if (k === 'wN') ch('北', '#1f3a7a', 0, .72);
+      else if (k === 'gR') ch('中', '#c4232b', 0, .76);
+      else PIP[n].forEach(function (p, i) {
+        var px = p[0] * tw * .27, py = p[1] * th * .26;
+        if (k[0] === 'd') {
+          c.strokeStyle = ['#1d6b3c', '#c4232b', '#2557a7'][i % 3]; c.lineWidth = tw * .06;
+          c.beginPath(); c.arc(px, py, tw * .12, 0, TAU); c.stroke();
+          c.fillStyle = c.strokeStyle; c.beginPath(); c.arc(px, py, tw * .04, 0, TAU); c.fill();
+        } else { c.fillStyle = i % 3 === 1 ? '#2557a7' : '#1d7a44'; box(c, px - tw * .055, py - th * .17, tw * .11, th * .34, tw * .05); c.fill(); }
+      });
+      c.restore();
+    }
+    function ease(k) { k = Math.min(1, Math.max(0, k)); return 1 - Math.pow(1 - k, 3); }
+    return function (c, w, h, t) {
+      var g = c.createRadialGradient(w / 2, h * .42, 8, w / 2, h * .5, w * .72);
+      g.addColorStop(0, '#2b7a48'); g.addColorStop(1, '#0f3d22'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+      var tw = Math.min(w / 13, h * .15), p = t % 7, i, handY = h - tw * .95, x0 = w / 2 - tw * 1.06 * 4.9;
+      // other players' tiles along the top and sides
+      for (i = 0; i < 11; i++) {
+        c.fillStyle = '#fffdf3'; box(c, w / 2 + (i - 5.5) * tw * .62, h * .04, tw * .54, tw * .72, tw * .08); c.fill();
+        c.fillStyle = '#1b8a50'; box(c, w / 2 + (i - 5.5) * tw * .62, h * .04, tw * .54, tw * .56, tw * .08); c.fill();
+      }
+      // discards already on the table
+      ['m1', 'd3', 'wN', 'b2', 'd1'].forEach(function (k, j) { tile(c, k, w / 2 + (j - 3) * tw * .92, h * .36, tw * .82); });
+      // your hand: the two red dragons leave it when you call Pong
+      var pong = p > 3.7, slide = ease((p - 3.9) / .5);
+      HAND.forEach(function (k, j) {
+        var x = x0 + j * tw * 1.06, y = handY;
+        if (k === 'gR' && pong) { x += (w * .5 + (j - 9) * tw * 1.02 - x) * slide; y += (h * .6 - y) * slide; }
+        tile(c, k, x, y, tw);
+      });
+      // draw a tile, then discard it
+      if (p < 2.6) {
+        var a = ease((p - .3) / .5), b = ease((p - 1.6) / .5), dx = x0 + 10.4 * tw * 1.06;
+        if (p > .3) tile(c, 'b5', dx + (1 - a) * w * .25 + (w / 2 + 2 * tw * .92 - dx) * b, handY - Math.sin(b * Math.PI) * tw * .4 + (h * .36 - handY) * b, tw * (1 - .18 * b), (1 - a) * .5);
+      } else tile(c, 'b5', w / 2 + 2 * tw * .92, h * .36, tw * .82);
+      // the player opposite throws a red dragon: Pong!
+      if (p > 2.8) {
+        var d = ease((p - 2.8) / .45), sx = w / 2 + 3 * tw * .92, sy = h * .1 + (h * .36 - h * .1) * d;
+        tile(c, 'gR', sx + (w * .5 + tw * 1.02 - sx) * slide, sy + (h * .6 - sy) * slide, tw * (.82 + .18 * slide), (1 - d) * .8);
+      }
+      if (pong && p < 6.6) {
+        var q = ease((p - 3.7) / .25), z = Math.min(w * .062, h * .115);
+        c.save(); c.translate(w * .77, h * .61); c.scale(.6 + .4 * q, .6 + .4 * q); c.rotate(-.05); c.globalAlpha = q;
+        c.fillStyle = '#ffcf4a'; box(c, -z * 2.3, -z * .85, z * 4.6, z * 1.7, z * .4); c.fill();
+        c.fillStyle = '#143d23'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 ' + z + 'px Inter,system-ui,' + CJK; c.fillText('Pong! 碰', 0, z * .06); c.restore();
+      }
+    };
+  })(),
+
 
   /* Lion City Megawin: a small board that spins, lines up a win, pops it and drops new tiles in.
      The pictures are the game's own symbols. */
@@ -1373,43 +1483,53 @@ var PREVIEWS = {
 
   /* Pappies: neon board, a token hops round, dice tumble */
   pappies: function (c, w, h, t, s) {
-    var bg = c.createRadialGradient(w * .5, h * .4, 10, w * .5, h * .5, w * .8);
-    bg.addColorStop(0, '#16223f'); bg.addColorStop(1, '#070b16');
-    c.fillStyle = bg; c.fillRect(0, 0, w, h);
-    var S = Math.min(w * .62, h * .9), x0 = (w - S) / 2, y0 = (h - S) / 2, cell = S / 11;
-    var BANDS = [null, '#a1887f', null, '#a1887f', null, null, '#90caf9', null, '#90caf9', '#90caf9', null,
-      '#f48fb1', null, '#f48fb1', '#f48fb1', null, '#ffb74d', null, '#ffb74d', '#ffb74d', null,
-      '#ef9a9a', null, '#ef9a9a', '#ef9a9a', null, '#fff176', '#fff176', null, '#fff176', null,
-      '#a5d6a7', '#a5d6a7', null, '#a5d6a7', null, null, '#7986cb', null, '#7986cb'];
+    function box(x, y, bw, bh, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + bw, y, x + bw, y + bh, r); c.arcTo(x + bw, y + bh, x, y + bh, r); c.arcTo(x, y + bh, x, y, r); c.arcTo(x, y, x + bw, y, r); c.closePath(); }
+    // kopitiam wall tiles
+    c.fillStyle = '#1f6a58'; c.fillRect(0, 0, w, h);
+    var ts = h / 7; c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 1; c.beginPath();
+    for (var gx = (w / 2) % ts; gx < w; gx += ts) { c.moveTo(gx, 0); c.lineTo(gx, h); }
+    for (var gy = ts / 2; gy < h; gy += ts) { c.moveTo(0, gy); c.lineTo(w, gy); }
+    c.stroke();
+    var S = Math.min(w * .66, h * .94), x0 = (w - S) / 2, y0 = (h - S) / 2, cell = S / 11;
+    var BANDS = [null, '#8a5a3c', null, '#8a5a3c', null, null, '#5bb8e6', null, '#5bb8e6', '#5bb8e6', null,
+      '#e667a6', null, '#e667a6', '#e667a6', null, '#ef8a2b', null, '#ef8a2b', '#ef8a2b', null,
+      '#d2352b', null, '#d2352b', '#d2352b', null, '#f2bd2c', '#f2bd2c', null, '#f2bd2c', null,
+      '#2f9a4c', '#2f9a4c', null, '#2f9a4c', null, null, '#2a4796', null, '#2a4796'];
     function pos(i) {
       var r, col;
       if (i <= 10) { r = 10; col = 10 - i; } else if (i <= 20) { r = 10 - (i - 10); col = 0; }
       else if (i <= 30) { r = 0; col = i - 20; } else { r = i - 30; col = 10; }
       return { x: x0 + col * cell, y: y0 + r * cell };
     }
-    // glow behind board
-    var gl = c.createRadialGradient(w / 2, h / 2, S * .2, w / 2, h / 2, S * .8);
-    gl.addColorStop(0, 'rgba(56,189,248,.18)'); gl.addColorStop(1, 'rgba(56,189,248,0)');
-    c.fillStyle = gl; c.fillRect(0, 0, w, h);
-    c.fillStyle = '#1a2440'; c.fillRect(x0 - 3, y0 - 3, S + 6, S + 6);
+    // board with a wooden edge
+    c.fillStyle = 'rgba(0,0,0,.28)'; box(x0 - 3, y0 + 1, S + 8, S + 6, 6); c.fill();
+    c.fillStyle = '#6e3420'; box(x0 - 4, y0 - 4, S + 8, S + 8, 6); c.fill();
     for (var i = 0; i < 40; i++) {
-      var p = pos(i), corner = i % 10 === 0;
-      c.fillStyle = corner ? '#c7d2e6' : '#dbe4f2';
-      c.fillRect(p.x + .8, p.y + .8, cell - 1.6, cell - 1.6);
-      if (BANDS[i]) { c.fillStyle = BANDS[i]; c.fillRect(p.x + .8, p.y + .8, cell - 1.6, cell * .26); }
+      var p = pos(i);
+      c.fillStyle = i % 10 === 0 ? '#e2d3b4' : '#fbf5e6';
+      c.fillRect(p.x + .6, p.y + .6, cell - 1.2, cell - 1.2);
+      if (BANDS[i]) { c.fillStyle = BANDS[i]; c.fillRect(p.x + .6, p.y + .6, cell - 1.2, cell * .3); }
     }
-    // centre
-    var ci = x0 + cell, cs = S - cell * 2;
-    var cg = c.createRadialGradient(ci + cs / 2, y0 + cell + cs * .4, 4, ci + cs / 2, y0 + cell + cs / 2, cs * .7);
-    cg.addColorStop(0, '#1e2a56'); cg.addColorStop(1, '#0a0f1e');
-    c.fillStyle = cg; c.fillRect(ci + 1, y0 + cell + 1, cs - 2, cs - 2);
+    // marble table top
+    var ci = x0 + cell, cj = y0 + cell, cs = S - cell * 2;
+    c.fillStyle = '#ebe7e0'; c.fillRect(ci + .6, cj + .6, cs - 1.2, cs - 1.2);
+    c.strokeStyle = 'rgba(150,140,130,.35)'; c.lineWidth = 1.5; c.beginPath();
+    c.moveTo(ci, cj + cs * .3); c.bezierCurveTo(ci + cs * .3, cj + cs * .55, ci + cs * .6, cj + cs * .2, ci + cs, cj + cs * .5);
+    c.moveTo(ci + cs * .1, cj + cs); c.bezierCurveTo(ci + cs * .3, cj + cs * .7, ci + cs * .7, cj + cs * .95, ci + cs, cj + cs * .72); c.stroke();
+    // enamel sign
+    var sw = cs * .74, sh = cs * .35, sy = cj + cs * .09;
+    c.fillStyle = '#1f7a5c'; box(w / 2 - sw / 2, sy, sw, sh, sh * .16); c.fill();
+    c.fillStyle = '#fffdf6'; box(w / 2 - sw / 2 + 2.5, sy + 2.5, sw - 5, sh - 5, sh * .12); c.fill();
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '900 ' + Math.round(cs * .12) + 'px Inter, system-ui, sans-serif';
-    c.shadowColor = '#ec4899'; c.shadowBlur = 16; c.fillStyle = '#fff';
-    c.fillText('PAPPIES', w / 2, y0 + cell + cs * .26);
-    c.shadowColor = '#22d3ee'; c.font = '900 ' + Math.round(cs * .075) + 'px Inter, system-ui, sans-serif'; c.fillStyle = '#ecfeff';
-    c.fillText('MONOPOLY', w / 2, y0 + cell + cs * .38);
-    c.shadowBlur = 0;
+    c.fillStyle = '#c4382a'; c.font = '900 ' + Math.round(cs * .125) + 'px "Lilita One","Archivo Black",Inter,system-ui,sans-serif'; c.fillText('PAPPIES', w / 2, sy + sh * .39);
+    c.fillStyle = '#1f6a58'; c.font = '900 ' + Math.round(cs * .078) + 'px "Lilita One","Archivo Black",Inter,system-ui,sans-serif'; c.fillText('MONOPOLY', w / 2, sy + sh * .74);
+    // a cup of kopi, with steam
+    var kx = ci + cs * .8, ky = cj + cs * .8, kr = cs * .14;
+    c.fillStyle = '#fffdf6'; c.beginPath(); c.arc(kx, ky, kr, 0, TAU); c.fill();
+    c.strokeStyle = '#1f7a5c'; c.lineWidth = kr * .16; c.setLineDash([kr * .22, kr * .2]); c.beginPath(); c.arc(kx, ky, kr * .84, 0, TAU); c.stroke(); c.setLineDash([]);
+    c.fillStyle = '#5b2d1a'; c.beginPath(); c.arc(kx, ky, kr * .56, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.6;
+    [-1, 1].forEach(function (d) { c.beginPath(); for (var q = 0; q <= 8; q++) { var sx = kx + d * kr * .22 + Math.sin(q * .8 + t * 2.4 + d) * kr * .1, yy = ky - q * kr * .13; if (q) c.lineTo(sx, yy); else c.moveTo(sx, yy); } c.stroke(); });
     // token movement: roll, hop, pause
     if (!s.init) { s.init = 1; s.pos = 0; s.from = 0; s.to = 7; s.t0 = 0; s.d = [3, 4]; }
     var cycle = 2.6, ph = (t - s.t0);
@@ -1417,24 +1537,24 @@ var PREVIEWS = {
     var steps = (s.to - s.from + 40) % 40, rolling = ph < .6;
     var k = Math.min(1, Math.max(0, (ph - .6) / 1.2)), stepF = k * steps, si = Math.floor(stepF), frac = stepF - si;
     var a = pos((s.from + si) % 40), b = pos((s.from + Math.min(steps, si + 1)) % 40);
-    var tx = a.x + (b.x - a.x) * frac + cell / 2, ty = a.y + (b.y - a.y) * frac + cell / 2 - Math.sin(frac * Math.PI) * cell * .5;
-    // dice
-    var ds = cs * .16, dy = y0 + cell + cs * .62;
-    [-1, 1].forEach(function (sd, j) {
+    var tx = a.x + (b.x - a.x) * frac + cell / 2, ty = a.y + (b.y - a.y) * frac + cell * .6 - Math.sin(frac * Math.PI) * cell * .5;
+    // dice with red pips
+    var ds = cs * .17, dy = cj + cs * .66, PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+    [0, 1].forEach(function (j) {
       var v = rolling ? 1 + ((t * 20 + j * 3) | 0) % 6 : s.d[j];
-      c.save(); c.translate(w / 2 + sd * ds * .7, dy); if (rolling) c.rotate(Math.sin(t * 30 + j) * .4);
-      c.fillStyle = '#f8fafc'; c.fillRect(-ds / 2, -ds / 2, ds, ds);
-      c.fillStyle = '#0b1020'; c.font = '900 ' + Math.round(ds * .6) + 'px Inter, sans-serif'; c.fillText(v, 0, 2);
+      c.save(); c.translate(ci + cs * (.28 + j * .24), dy); if (rolling) c.rotate(Math.sin(t * 30 + j) * .4);
+      c.fillStyle = 'rgba(0,0,0,.18)'; box(-ds / 2, -ds / 2 + 3, ds, ds, ds * .2); c.fill();
+      c.fillStyle = '#fff'; box(-ds / 2, -ds / 2, ds, ds, ds * .2); c.fill();
+      c.fillStyle = '#c4382a';
+      PIPS[v].forEach(function (n) { c.beginPath(); c.arc((n % 3 - 1) * ds * .27, (Math.floor(n / 3) - 1) * ds * .27, ds * .085, 0, TAU); c.fill(); });
       c.restore();
     });
     // owned markers
-    [3, 13, 24, 31].forEach(function (i, j) { var p = pos(i); c.fillStyle = ['#f472b6', '#fbbf24', '#34d399', '#a78bfa'][j]; c.fillRect(p.x + 1, p.y + cell - 4, cell - 2, 3); });
+    [3, 13, 24, 31].forEach(function (i, j) { var p = pos(i); c.fillStyle = ['#e667a6', '#ef8a2b', '#2f9a4c', '#2a7fd0'][j]; c.fillRect(p.x + 1, p.y + cell - 4, cell - 2, 3); });
     // token
-    var tg = c.createRadialGradient(tx, ty, 1, tx, ty, cell);
-    tg.addColorStop(0, 'rgba(253,224,71,.8)'); tg.addColorStop(1, 'rgba(253,224,71,0)');
-    c.fillStyle = tg; c.beginPath(); c.arc(tx, ty, cell, 0, TAU); c.fill();
-    c.fillStyle = '#38bdf8'; c.strokeStyle = '#fff'; c.lineWidth = 2;
-    c.beginPath(); c.arc(tx, ty, cell * .32, 0, TAU); c.fill(); c.stroke();
+    c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.arc(tx, ty + 2, cell * .4, 0, TAU); c.fill();
+    c.fillStyle = '#2a7fd0'; c.strokeStyle = '#fff'; c.lineWidth = 2;
+    c.beginPath(); c.arc(tx, ty, cell * .38, 0, TAU); c.fill(); c.stroke();
   },
 
   /* Shaman: little isometric island, huts, followers, fog, a tornado */
