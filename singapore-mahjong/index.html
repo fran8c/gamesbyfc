@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doctor FC's Mahjong House</title>
+<!-- share info (Games by FC) -->
+<meta name="description" content="Singapore mahjong against three computer players, with flowers, animals and tai scoring. In English and 中文, on phone or computer. Free to play in your browser, by Games by FC.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Games by FC">
+<meta property="og:title" content="Doctor FC's Mahjong House — Games by FC">
+<meta property="og:description" content="Singapore mahjong against three computer players, with flowers, animals and tai scoring. In English and 中文, on phone or computer. Free to play in your browser, by Games by FC.">
+<meta property="og:url" content="https://fran8c.github.io/gamesbyfc/singapore-mahjong/">
+<meta property="og:image" content="https://fran8c.github.io/gamesbyfc/singapore-mahjong/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1b4a26">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+/* --hw hand tile, --rw discard tile, --mw small tile, --pw side panel: all set by layout() to fit the screen */
+:root{--hw:48px;--rw:26px;--mw:20px;--pw:150px;--ph:116px;--gold:#f3cf5b;--ink:#efe7c8}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;color:var(--ink);background:radial-gradient(ellipse at 50% 40%,#2f6f3a,#1b4a26 55%,#0d2814);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,select{font-family:inherit}
+#app{height:100vh;height:100dvh;display:grid;gap:4px;padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.land #app{grid-template:"title top menu" auto "left well right" minmax(0,1fr) "act act act" 50px "hand hand hand" auto/var(--pw) minmax(0,1fr) var(--pw)}
+.port #app{grid-template:"title title menu" 40px "left top right" var(--ph) "well well well" minmax(0,1fr) "me me me" 28px "act act act" 50px "hand hand hand" auto/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+h1{grid-area:title;font-size:16px;font-weight:800;color:var(--gold);align-self:center;line-height:1.15}
+.short h1{font-size:12px}.port h1{font-size:min(16px,3.7vw)}
+.menu{grid-area:menu;display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.ib{min-width:40px;height:40px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(0,0,0,.28);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
+/* players */
+.panel{min-width:0;display:flex;flex-direction:column;gap:4px;padding:5px;border-radius:10px;background:rgba(0,0,0,.18);border:1px solid transparent;overflow:hidden}
+.panel.on{border-color:var(--gold);background:rgba(243,207,91,.14)}
+#p-top{grid-area:top}#p-left{grid-area:left}#p-right{grid-area:right}
+.land #p-top{flex-direction:row;align-items:center;justify-content:center;gap:10px;min-height:44px;justify-self:center;max-width:100%}
+.land #p-left,.land #p-right{align-self:center;min-height:40%;max-height:100%}
+.info{display:flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap}
+.wind{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:#a82222}
+.w1{background:#1a6fa8}.w2{background:#1a7a36}.w3{background:#5f2f96}
+.dm{background:var(--gold);color:#2a1a08;font-weight:700;padding:0 5px;border-radius:6px;font-size:11px}
+.bal{font-weight:700;color:#b5efb5}.bal.neg{color:#ffb3a8}
+.row{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.land #p-top .row{flex-wrap:nowrap}
+.meld{display:inline-flex;gap:1px;margin-right:3px}
+.cnt{font-size:11px;opacity:.8}
+.bk{width:9px;height:14px;border-radius:2px;background:linear-gradient(#58a866,#2b6e39);border:1px solid #8fd09b}
+/* centre */
+#well{grid-area:well;min-height:0;display:grid;gap:4px;border-radius:14px;background:rgba(0,0,0,.14);padding:5px}
+.land #well{grid-template:"rl rt rr" auto "rl mid rr" minmax(0,1fr) "rl rb rr" auto/calc(var(--rw)*6 + 14px) minmax(0,1fr) calc(var(--rw)*6 + 14px)}
+.port #well{grid-template:"rl rt" minmax(0,1fr) "mid mid" 54px "rr rb" minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}
+.river{min-width:0;min-height:0;position:relative}
+.river .row{align-content:flex-start}
+.land #r-left,.land #r-right{align-self:center;height:calc(var(--rw)*1.36*5 + 10px)}
+.land #r-top,.land #r-player{height:calc(var(--rw)*1.36*2 + 4px)}
+#r-left{grid-area:rl}#r-top{grid-area:rt}#r-right{grid-area:rr}#r-player{grid-area:rb}
+.land .river .who{display:none}.river .who{font-size:11px;opacity:.75;height:14px;line-height:14px}
+.river.many{--rw2:calc(var(--rw)*.8)}
+#mid{grid-area:mid;min-height:0;display:flex;align-items:center;justify-content:center;gap:14px;overflow:hidden}
+#facts{display:flex;gap:10px;font-size:12px;white-space:nowrap}
+#facts b{color:var(--gold);font-size:14px}
+#say{font-size:14px;line-height:1.35;min-width:0}
+#say div:first-child{font-weight:700;color:#fff}
+#say div+div{font-size:12px;opacity:.7}
+.port #say div+div,.short #say div+div{display:none}
+#txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+/* me */
+#me{display:flex;align-items:center;gap:8px;min-width:0}
+.port #me{grid-area:me}
+#act{grid-area:act;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+#hint{display:flex;align-items:center;gap:6px;font-size:13px;min-width:0;overflow:hidden}
+.port #hint{flex:1}
+#hint .n{font-size:11px;opacity:.8;margin-right:4px}
+#btns{display:flex;gap:6px;overflow-x:auto;padding:0 1px 3px}
+.claiming #hint{display:none}.port.claiming #btns{flex:1;justify-content:safe center}
+#hand{grid-area:hand;display:flex;justify-content:center;align-items:flex-end;gap:3px;padding:10px 0 5px}
+.port #hand{flex-wrap:wrap;height:calc(var(--hw)*2.72 + 24px);align-content:flex-start;gap:6px 3px;padding-top:8px}
+#hand .meld{margin:0 0 0 8px;align-self:flex-end}
+.btn{flex:none;min-height:44px;min-width:52px;border:0;border-radius:12px;padding:0 14px;font-size:15px;font-weight:700;cursor:pointer;color:#241a04;background:var(--gold);display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.btn:active:not(:disabled){transform:translateY(2px)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.go{background:#7bdc63;color:#0d2a08}.btn.hu{background:#e5392c;color:#fff;font-size:17px;box-shadow:0 0 0 2px #ffd9a0}
+.btn.pass{position:sticky;right:0;box-shadow:-6px 0 8px rgba(10,40,16,.6)}.btn.no{background:#5d6b60;color:#fff}.btn.danger{background:#b3352a;color:#fff}
+:focus-visible{outline:3px solid #fff;outline-offset:1px}
+/* tiles */
+.tile{--tw:var(--mw);flex:none;position:relative;width:var(--tw);height:calc(var(--tw)*1.36);border:0;padding:0;border-radius:calc(var(--tw)*.13);background:linear-gradient(150deg,#fffef6,#efe8d2);box-shadow:0 calc(var(--tw)*.06) 0 #3f8a4d,0 calc(var(--tw)*.1) calc(var(--tw)*.12) rgba(0,0,0,.4);display:block}
+.tile svg{display:block;width:100%;height:100%;pointer-events:none}
+.tile.r{--tw:var(--rw2,var(--rw))}.tile.h{--tw:var(--hw);cursor:pointer}.tile.hm{--tw:calc(var(--hw)*.56)}.tile.big{--tw:44px}.tile.d{--tw:28px}
+.short .tile.big{--tw:34px}.port .tile.big{--tw:34px}
+.tile.back{background:linear-gradient(150deg,#58a866,#2b6e39)}
+.tile.new{box-shadow:0 0 0 2px #ffb21a,0 0 10px #ffb21a}
+.tile.score{box-shadow:0 0 0 1.5px var(--gold)}
+.tile.sel{transform:translateY(-9px);box-shadow:0 0 0 3px var(--gold)}
+.tile.use{box-shadow:0 0 0 3px #7bdc63}
+.land .tile.drawn{margin-left:12px}.port .tile.drawn:not(.sel){box-shadow:0 0 0 2px #9fd8ff}
+.tile.ready:after{content:"";position:absolute;top:-7px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#7bdc63}
+@media(hover:hover){.tile.h:hover:not(.sel){transform:translateY(-4px)}}
+/* dialogs */
+dialog{margin:auto;border:0;border-radius:16px;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 16px);overflow:auto;padding:18px;background:#fbf6e6;color:#2a2416;font-size:14px;line-height:1.5}
+dialog::backdrop{background:rgba(5,20,8,.55)}
+dialog h2{font-size:20px;line-height:1.3;margin-bottom:8px}dialog h3{font-size:15px;margin:12px 0 4px}
+dialog p+p{margin-top:6px}dialog ul{padding-left:18px}
+dialog :focus-visible{outline-color:#1b5fa8}
+dialog table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+dialog td,dialog th{padding:5px 4px;border-bottom:1px solid #e2d9bd;text-align:right}dialog td:first-child,dialog th:first-child{text-align:left}
+dialog th{font-size:12px;font-weight:600;color:#6a5f42}
+.pos{color:#1a7330}.negv{color:#b02a1e}.me td{font-weight:700}
+.show{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 10px}
+.tot td{font-weight:800;font-size:16px;border:0}
+.foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px;position:sticky;bottom:-18px;background:#fbf6e6;padding:10px 0 18px;margin-bottom:-18px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid #e2d9bd}
+.set select{min-height:38px;border-radius:8px;border:1px solid #b9ad88;background:#fff;color:#2a2416;padding:0 8px;font-size:15px}
+.set input{width:22px;height:22px}
+#toast{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:#fff3cf;color:#3a2a00;font-weight:600;padding:10px 16px;border-radius:12px;max-width:min(420px,90vw);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:5}
+#toast[hidden]{display:none}
+.sr{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.home{grid-area:title;display:flex;align-items:center;gap:8px;min-width:0}
+.port .home{padding-right:20px}.home h1{min-width:0}.home .ib{flex:none;display:grid;place-items:center;text-decoration:none}
+</style>
+<!-- visitor stats (GoatCounter) -->
+<script src="../stats.js" defer></script>
+</head>
+<body>
+<div id="app">
+ <div class="home"><a class="ib" id="bHome" href="../index.html">←</a><h1>Doctor FC's Mahjong House</h1></div>
+ <div class="menu"><button class="ib" id="bLang"></button><button class="ib" id="bHelp">?</button><button class="ib" id="bSet">⚙</button></div>
+ <div class="panel" id="p-left"></div><div class="panel" id="p-top"></div><div class="panel" id="p-right"></div>
+ <div id="well">
+  <div class="river" id="r-left"></div><div class="river" id="r-top"></div>
+  <div id="mid"><div id="last"></div><div id="txt"><div id="facts"></div><div id="say"></div></div></div>
+  <div class="river" id="r-right"></div><div class="river" id="r-player"></div>
+ </div>
+ <div id="act"><div id="me"></div><div id="hint"></div><div id="btns"></div></div>
+ <div id="hand"></div>
+</div>
+<div id="toast" role="status" hidden></div><div class="sr" id="live" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script>
+'use strict';
+// ---------- Sound ----------
+const Sound={ctx:null,muted:false,
+ensure(){if(!this.ctx){try{this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.g=this.ctx.createGain();this.g.gain.value=.6;this.g.connect(this.ctx.destination);const sr=this.ctx.sampleRate,n=sr*.05|0;this.buf=this.ctx.createBuffer(1,n,sr);const d=this.buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(n*.15));}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();},
+tone(f,d,ty='sine',v=.1,dl=0){if(this.muted||!this.ctx)return;const t=this.ctx.currentTime+dl,o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.g);o.start(t);o.stop(t+d+.02);},
+clack(v=.2){if(this.muted||!this.ctx)return;const s=this.ctx.createBufferSource();s.buffer=this.buf;const f=this.ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1800+Math.random()*600;f.Q.value=6;const g=this.ctx.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(this.g);s.start();},
+seq(fs,d,ty,v,gap){fs.forEach((f,i)=>this.tone(f,d,ty,v,i*gap));},
+click(){this.tone(880,.04,'square',.05)},draw(){this.clack(.12)},discard(){this.clack(.22);this.tone(180,.08,'triangle',.1)},
+claim(){this.seq([523,784],.1,'sine',.13,.08)},kong(){this.seq([196,262,392],.15,'sawtooth',.1,.09)},bonus(){this.seq([1046,1318,1568],.12,'sine',.09,.05)},
+win(){this.seq([523,659,784,1046,1318],.3,'sine',.14,.09)},lose(){this.seq([392,349,294,262],.35,'triangle',.11,.13)},chime(){this.seq([880,1109],.15,'sine',.07,.08)},
+deal(){for(let i=0;i<8;i++)setTimeout(()=>this.clack(.1),i*40)},toggle(){return this.muted=!this.muted}};
+['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>Sound.ensure(),{passive:true}));
+
+// ---------- Constants & helpers ----------
+const SUITS=['萬','筒','條'],WINDS=['東','南','西','北'],DRAGONS=['中','發','白'],FLOWERS=['梅','蘭','菊','竹','春','夏','秋','冬'],ANIMALS=['貓','鼠','雞','蜈'];
+const SEATS=['player','right','top','left'],NEXT={player:'right',right:'top',top:'left',left:'player'};
+const SUITCOL={'萬':'#a51d1d','筒':'#1b5fa8','條':'#1a7a36'};
+const ORDER=[];for(const s of SUITS)for(let n=1;n<=9;n++)ORDER.push(n+s);ORDER.push(...WINDS,...DRAGONS);
+const IDX={};ORDER.forEach((k,i)=>IDX[k]=i);
+const byOrder=(a,b)=>IDX[a.key]-IDX[b.key];
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const money=n=>(n<0?'-$':'$')+Math.abs(n),delta=n=>n>0?'+$'+n:money(n);
+
+// ---------- Settings & saving ----------
+const KEY='fc-mahjong-v2';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}};
+const saved=store.get();
+const S=Object.assign({lang:(navigator.language||'').startsWith('zh')?'zh':'en',minTai:1,speed:1,hints:true,index:true,sound:true,rounds:4,left:'medium',top:'medium',right:'medium'},saved.settings);
+let match=saved.match||null;
+const save=()=>store.set({settings:S,match});
+
+// ---------- Text (English / 中文) ----------
+const TX={
+en:{lang:'中文',seat:{player:'You',right:'Right',top:'Across',left:'Left'},dealer:'Dealer',wall:'Tiles left',round:'Round',seatW:'wind',
+ wind:{'東':'East','南':'South','西':'West','北':'North'},
+ discard:'Discard',next:'Next hand',results:'Results',view:'View table',close:'Close',pass:'Pass',chow:'Chow',pong:'Pong',kong:'Kong',hu:'Win',zimo:'Self-draw win',an:'Concealed kong',add:'Add to kong',tai:'tai',
+ yourTurn:'Pick a tile, then tap it again to discard.',pickReady:'Green dot: discard it and you need just one more tile.',waiting:'You need',selfOnly:'self-draw only',wait:p=>`${p} is thinking…`,
+ m:{start:a=>`New hand. ${nm(a)==='You'?'You are':nm(a)+' is'} dealer.`,resume:()=>'Welcome back. Your scores were kept.',drew:(p,k)=>`You drew ${tn(k)}`,disc:(p,k)=>`${nm(p)} discarded ${tn(k)}`,bonus:(p,k)=>`${nm(p)} drew a bonus tile: ${tn(k)}`,chow:(p,k)=>`${nm(p)} called Chow on ${tn(k)}`,pong:(p,k)=>`${nm(p)} called Pong on ${tn(k)}`,kong:(p,k)=>`${nm(p)} called Kong on ${tn(k)}`,an:(p,k)=>`${nm(p)} made a concealed kong`,add:(p,k)=>`${nm(p)} added to a kong: ${tn(k)}`,bite:(p,l,a)=>`${nm(p)} collected ${money(a)} from each player for ${l.map(x=>x==='cat'?'cat + rat':x==='hen'?'rooster + centipede':'all four animals').join(', ')}`,zimo:(p,k,t)=>`${nm(p)} won by self-draw! ${t} tai`,win:(p,k,t,d)=>`${nm(p)} won on ${d==='player'?'your':nm(d)+"'s"} ${tn(k)}! ${t} tai`,eight:p=>`${nm(p)} drew all eight flowers and won!`,draw:()=>'No tiles left. The hand is a draw.'},
+ short:(k,t)=>`${tn(k)} completes your hand, but it is worth ${t} tai. You need at least ${S.minTai} to win.`,
+ it:{dragon:k=>`${tn(k)} set`,seat:()=>'Your seat wind set',seatO:()=>'Seat wind set',round:()=>'Round wind set',animal:k=>tn(k)+' (animal)',flower:k=>tn(k)+' (own flower)',f4:()=>'All four flowers',s4:()=>'All four seasons',honours:()=>'All honours',big3:()=>'Three dragon sets',big4:()=>'Four wind sets',half:()=>'One suit + honours',full:()=>'One suit only',pungs:()=>'All pongs',chows:()=>'All chows',chowsF:()=>'All chows, with flowers or animals',self:()=>'Self-draw',lastT:()=>'Last tile',kongw:()=>'Win on a kong tile',eight:()=>'All eight flowers'},
+ total:'Total',capped:'maximum 5',pay:['','This win','Bonuses','Hand total','Score'],bonusNote:'Bonuses are kong and animal payments made during the hand.',
+ final:'Game over',rank:['Place','Player','Score'],newMatch:'New game',settings:'Settings',
+ set:{minTai:'Minimum tai to win',speed:'Opponent speed',speeds:['Slow','Normal','Fast'],rounds:'Game length',roundsO:['East round only','All four rounds'],hints:'Show hints',index:'Numbers and letters on tiles',sound:'Sound',lv:['Easy','Medium','Hard'],opp:'opponent'},
+ restart:'Restart game',sure:'This clears all scores. Restart?',yes:'Yes, restart',keep:'Keep playing',help:'How to play',
+ helpH:()=>`<p><b>Goal:</b> make four sets and a pair before the others do.</p><h3>Sets</h3><ul><li><b>Chow</b>: three in a row, same suit. Only from the player on your left.</li><li><b>Pong</b>: three of the same tile, from anyone.</li><li><b>Kong</b>: four of the same tile. You draw an extra tile.</li></ul><h3>Your turn</h3><p>Tap a tile to lift it, then tap again or press Discard. On a keyboard, use ← → and Enter.</p><h3>Tai (points)</h3><p>Your hand must be worth at least <b>${S.minTai} tai</b> to win. Ways to score:</p><table>${taiTable()}</table><p>Payment doubles with each tai. Whoever discards the winning tile pays double. On a self-draw, everyone pays double.</p>`},
+zh:{lang:'EN',seat:{player:'你',right:'下家',top:'对家',left:'上家'},dealer:'庄',wall:'余牌',round:'圈风',seatW:'',
+ wind:{'東':'东','南':'南','西':'西','北':'北'},
+ discard:'打出',next:'下一局',results:'结算',view:'查看牌桌',close:'关闭',pass:'过',chow:'吃',pong:'碰',kong:'杠',hu:'胡',zimo:'自摸',an:'暗杠',add:'加杠',tai:'台',
+ yourTurn:'点选一张牌，再点一次打出。',pickReady:'打出有绿点的牌即可听牌。',waiting:'听',selfOnly:'仅限自摸',wait:p=>`等待${p}…`,
+ m:{start:a=>`新一局，${nm(a)}坐庄`,resume:()=>'欢迎回来，积分已保留',drew:(p,k)=>`你摸到${tn(k)}`,disc:(p,k)=>`${nm(p)}打出${tn(k)}`,bonus:(p,k)=>`${nm(p)}补花：${tn(k)}`,chow:(p,k)=>`${nm(p)}吃${tn(k)}`,pong:(p,k)=>`${nm(p)}碰${tn(k)}`,kong:(p,k)=>`${nm(p)}杠${tn(k)}`,an:p=>`${nm(p)}暗杠`,add:(p,k)=>`${nm(p)}加杠${tn(k)}`,bite:(p,l,a)=>`${nm(p)}咬到${l.map(x=>x==='cat'?'猫鼠':x==='hen'?'鸡蜈蚣':'全兽').join('、')}，每家付${money(a)}`,zimo:(p,k,t)=>`${nm(p)}自摸！${t}台`,win:(p,k,t,d)=>`${nm(p)}胡${nm(d)}的${tn(k)}！${t}台`,eight:p=>`${nm(p)}八仙过海，花胡！`,draw:()=>'牌已摸完，流局'},
+ short:(k,t)=>`${tn(k)}可以成牌，但只有${t}台，至少要${S.minTai}台才能胡。`,
+ it:{dragon:k=>tn(k)+'刻',seat:()=>'门风刻',seatO:()=>'门风刻',round:()=>'圈风刻',animal:k=>'动物：'+tn(k),flower:k=>'正花：'+tn(k),f4:()=>'梅兰菊竹齐',s4:()=>'春夏秋冬齐',honours:()=>'字一色',big3:()=>'大三元',big4:()=>'大四喜',half:()=>'混一色',full:()=>'清一色',pungs:()=>'碰碰胡',chows:()=>'平胡',chowsF:()=>'臭平胡',self:()=>'自摸',lastT:()=>'海底捞月',kongw:()=>'杠上开花',eight:()=>'八仙过海'},
+ total:'合计',capped:'5台封顶',pay:['','胡牌','杠/动物','本局','总分'],bonusNote:'杠和动物的钱在牌局中已结算。',
+ final:'比赛结束',rank:['名次','玩家','总分'],newMatch:'再来一场',settings:'设置',
+ set:{minTai:'起胡台数',speed:'对手速度',speeds:['慢','正常','快'],rounds:'比赛长度',roundsO:['只打东风圈','打满四圈'],hints:'显示提示',index:'牌面显示数字和字母',sound:'声音',lv:['简单','中等','困难'],opp:''},
+ restart:'重新开始',sure:'所有积分将清零，确定重开？',yes:'确定重开',keep:'继续玩',help:'玩法',
+ helpH:()=>`<p><b>目标：</b>最先凑成四组牌加一对。</p><h3>牌组</h3><ul><li><b>吃</b>：同花色三张连续，只能吃上家。</li><li><b>碰</b>：三张相同，任何一家都可以。</li><li><b>杠</b>：四张相同，可补一张牌。</li></ul><h3>轮到你时</h3><p>点一下选牌，再点一次或按“打出”。键盘可用 ← → 和 Enter。</p><h3>台数</h3><p>至少要 <b>${S.minTai}台</b> 才能胡。计台方式：</p><table>${taiTable()}</table><p>每多一台，付款翻倍。放炮者付双倍；自摸时三家都付双倍。</p>`}};
+const L=()=>TX[S.lang],nm=p=>L().seat[p];
+const TAILIST=[['dragon',1,'中'],['seatO',1],['round',1],['flower',1,'梅'],['animal',1,'貓'],['f4',2],['s4',2],['self',1],['lastT',1],['kongw',1],['chows',4],['chowsF',1],['pungs',2],['half',2],['full',4],['honours',5],['big3',5],['big4',5],['eight',5]];
+function taiTable(){const g={dragon:['Any dragon set','中发白刻'],flower:['Your own flower or season','正花（每张）'],animal:['Each animal','动物（每只）'],chows:['All chows, no honours, flowers or animals','平胡（无字、花、动物）'],chowsF:['All chows, no honours, with flowers or animals','臭平胡（无字，有花或动物）']};
+ return TAILIST.map(([k,n,a])=>`<tr><td>${g[k]?g[k][S.lang==='zh'?1:0]:L().it[k](a)}</td><td>${n}</td></tr>`).join('')}
+function tn(k){const zh=S.lang==='zh',m=/^(\d)(.)$/.exec(k);
+ if(m)return zh?m[1]+{'萬':'万','筒':'筒','條':'条'}[m[2]]:m[1]+' '+{'萬':'Characters','筒':'Dots','條':'Bamboo'}[m[2]];
+ const i=[...'東南西北中發白梅蘭菊竹春夏秋冬貓鼠雞蜈'].indexOf(k);
+ return zh?[...'东南西北中发白梅兰菊竹春夏秋冬猫鼠鸡','蜈蚣'][i]:['East','South','West','North','Red Dragon','Green Dragon','White Dragon','Plum','Orchid','Chrysanthemum','Bamboo flower','Spring','Summer','Autumn','Winter','Cat','Rat','Rooster','Centipede'][i]}
+
+// ---------- State ----------
+let uid=0,pl={},G={},gen=0,deck=[],dead=[],dealer='player',roundWind='東',rot=0;
+const seatWind=p=>WINDS[(SEATS.indexOf(p)-SEATS.indexOf(dealer)+4)%4];
+const ownFlower=(p,k)=>{const i=FLOWERS.indexOf(k);return i>=0&&i%4===WINDS.indexOf(seatWind(p))};
+function later(fn,ms){const g=gen;setTimeout(()=>{if(g===gen&&!G.over)fn()},ms*S.speed)}  // stale timers die on a new hand
+function mkDeck(){const d=[],T=o=>d.push({id:++uid,...o});
+ for(const s of SUITS)for(let n=1;n<=9;n++)for(let k=0;k<4;k++)T({type:'suit',suit:s,num:n,key:n+s});
+ for(const w of WINDS)for(let k=0;k<4;k++)T({type:'wind',key:w});
+ for(const g of DRAGONS)for(let k=0;k<4;k++)T({type:'dragon',key:g});
+ for(const f of FLOWERS)T({type:'flower',key:f});for(const a of ANIMALS)T({type:'animal',key:a});
+ for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d}
+function counts(a){const c={};for(const k of ORDER)c[k]=0;for(const t of a)if(t.key in c)c[t.key]++;return c}
+function takeKey(h,k){return h.splice(h.findIndex(t=>t.key===k),1)[0]}
+const keyTile=k=>{const m=/^(\d)(.)$/.exec(k);return{id:0,key:k,...(m?{type:'suit',num:+m[1],suit:m[2]}:{type:WINDS.includes(k)?'wind':'dragon'})}};
+
+// ---------- Win detection ----------
+// mode 0 = any sets, 1 = pungs only, 2 = chows only
+function melds(c,i,m){while(i<34&&!c[ORDER[i]])i++;if(i===34)return true;const k=ORDER[i];
+ if(m!==2&&c[k]>=3){c[k]-=3;const ok=melds(c,i,m);c[k]+=3;if(ok)return true}
+ if(m!==1&&i<27&&i%9<7){const a=ORDER[i+1],b=ORDER[i+2];if(c[a]&&c[b]){c[k]--;c[a]--;c[b]--;const ok=melds(c,i,m);c[k]++;c[a]++;c[b]++;if(ok)return true}}
+ return false}
+function winCounts(c,m=0){for(const k of ORDER)if(c[k]>=2){c[k]-=2;const ok=melds(c,0,m);c[k]+=2;if(ok)return true}return false}
+function waits(h){const c=counts(h),r=[];for(const k of ORDER){c[k]++;if(c[k]<=4&&winCounts(c))r.push(k);c[k]--}return r}
+
+// ---------- Scoring: returns {tai, items} so the results screen can explain it ----------
+function calcTai(p,extra,self,kongWin,hand){
+ const P=pl[p],tiles=(hand||P.hand).concat(extra||[]),all=tiles.concat(P.melds.flatMap(m=>m.tiles)),c=counts(all),sw=seatWind(p),it=[];
+ const add=(k,n,a)=>it.push([k,n,a]),done=()=>{const raw=it.reduce((s,x)=>s+x[1],0);return{tai:Math.min(5,raw),raw,items:it}};
+ const suits=new Set(all.filter(x=>x.type==='suit').map(x=>x.suit)),honour=all.some(x=>x.type==='wind'||x.type==='dragon');
+ if(!suits.size){add('honours',5);return done()}
+ if(DRAGONS.every(d=>c[d]>=3)){add('big3',5);return done()}
+ if(WINDS.every(w=>c[w]>=3)){add('big4',5);return done()}
+ for(const d of DRAGONS)if(c[d]>=3)add('dragon',1,d);
+ if(c[sw]>=3)add(p==='player'?'seat':'seatO',1);if(c[roundWind]>=3)add('round',1);   // double wind scores 2
+ P.animals.forEach(a=>add('animal',1,a.key));P.flowers.forEach(f=>{if(ownFlower(p,f.key))add('flower',1,f.key)});
+ if(P.flowers.filter(f=>FLOWERS.indexOf(f.key)<4).length===4)add('f4',2);
+ if(P.flowers.filter(f=>FLOWERS.indexOf(f.key)>=4).length===4)add('s4',2);
+ if(suits.size===1)honour?add('half',2):add('full',4);
+ const ct=counts(tiles);
+ if(P.melds.every(m=>m.type!=='chow')&&winCounts(ct,1))add('pungs',2);
+ else if(P.melds.every(m=>m.type==='chow')&&!honour&&winCounts(ct,2))P.flowers.length||P.animals.length?add('chowsF',1):add('chows',4);
+ if(self)add('self',1);if(!deck.length)add('lastT',1);if(kongWin)add('kongw',1);
+ return done()}
+function pay(p,amt){for(const s of SEATS)if(s!==p){pl[s].bal-=amt;pl[p].bal+=amt}}
+function win(p,d,sc,t,eight){
+ if(G.over)return;const base=2**(sc.tai-1),before={};for(const s of SEATS)before[s]=pl[s].bal;
+ if(!d)pay(p,base*2);else{pl[d].bal-=base*2;pl[p].bal+=base*2;for(const s of SEATS)if(s!==p&&s!==d){pl[s].bal-=base;pl[p].bal+=base}}
+ const won={};for(const s of SEATS)won[s]=pl[s].bal-before[s];
+ eight?say('eight',p):d?say('win',p,t.key,sc.tai,d):say('zimo',p,t.key,sc.tai);
+ p==='player'?Sound.win():Sound.lose();finish({winner:p,from:d,sc,t,won})}
+function exhaust(){if(G.over)return;say('draw');finish({winner:null,won:{player:0,right:0,top:0,left:0}})}
+function finish(r){G.over=true;G.result=r;G.claim=null;G.wait=false;saveMatch();render();const g=gen;setTimeout(()=>{if(g===gen&&!$('dlg').open)showResults()},900)}
+function bites(p,dark){const P=pl[p],has=n=>P.animals.some(a=>a.key===n);let b=0;const l=[];
+ if(has('貓')&&has('鼠')&&!P.paid.has(1)){P.paid.add(1);b++;l.push('cat')}
+ if(has('雞')&&has('蜈')&&!P.paid.has(2)){P.paid.add(2);b++;l.push('hen')}
+ if(P.animals.length===4&&!P.paid.has(3)){P.paid.add(3);b+=2;l.push('all')}
+ if(b){const a=b*(dark?6:3);pay(p,a);say('bite',p,l,a);Sound.bonus()}}
+
+// ---------- Drawing ----------
+const pull=fromDead=>fromDead?(dead.pop()||deck.pop()):deck.pop();
+function takeTile(p,fromDead,dealing){
+ let t=pull(fromDead);
+ while(t&&(t.type==='flower'||t.type==='animal')){
+  const P=pl[p];(t.type==='flower'?P.flowers:P.animals).push(t);
+  if(!dealing){Sound.bonus();say('bonus',p,t.key)}
+  if(P.flowers.length===8){win(p,null,{tai:5,raw:5,items:[['eight',5]]},null,true);return null}
+  if(!dealing)bites(p,false);t=pull(true)}
+ if(!t){exhaust();return null}
+ return t}
+function startTurn(p){
+ if(G.over)return;G.turn=p;pl[p].passed.clear();
+ if(!deck.length){exhaust();return}
+ const t=takeTile(p,false);if(!t||G.over)return;gotTile(p,t,false)}
+function selfKongs(P){const c=counts(P.hand),r=[];
+ for(const k of ORDER)if(c[k]===4)r.push({kind:'an',key:k});
+ for(const m of P.melds)if(m.type==='pong'&&c[m.tiles[0].key]>=1)r.push({kind:'add',key:m.tiles[0].key,m});
+ return r}
+function gotTile(p,t,kongDraw){
+ const P=pl[p];P.hand.sort(byOrder);P.hand.push(t);G.lastDrawn=t;Sound.draw();
+ let sc=winCounts(counts(P.hand))?calcTai(p,null,true,kongDraw):null;
+ if(sc&&sc.tai<S.minTai){if(p==='player')toast(L().short(t.key,sc.tai));sc=null}
+ if(p!=='player'){
+  if(sc)return win(p,null,sc,t);
+  const ks=selfKongs(P);if(ks.length&&S[p]!=='easy')return doKong(p,ks[0]);
+  render();later(()=>aiDiscard(p),600);
+ }else{G.selfWin=sc;G.selfKongs=selfKongs(P);G.wait=true;G.sel=-1;say('drew',p,t.key);render()}}
+function doKong(p,k){
+ const P=pl[p];G.selfWin=null;G.selfKongs=[];G.wait=false;G.sel=-1;
+ if(k.kind==='an'){const ts=[];for(let i=0;i<4;i++)ts.push(takeKey(P.hand,k.key));P.melds.push({type:'kong',tiles:ts,hidden:true});pay(p,2)}
+ else{k.m.tiles.push(takeKey(P.hand,k.key));k.m.type='kong';pay(p,1)}
+ Sound.kong();say(k.kind,p,k.key);
+ const r=takeTile(p,true);if(!r||G.over)return;gotTile(p,r,true)}
+
+// ---------- Discards & claims ----------
+function discardTile(p,t){pl[p].river.push(t);G.last={p,t};G.lastDrawn=null;say('disc',p,t.key);Sound.discard();render();resolve(p,t,false)}
+function playerDiscard(){
+ if(!G.wait||G.over||G.claim||G.sel<0)return;
+ const t=pl.player.hand.splice(G.sel,1)[0];pl.player.hand.sort(byOrder);
+ G.sel=-1;G.wait=false;G.selfWin=null;G.selfKongs=[];discardTile('player',t)}
+function aiDiscard(p){if(G.over)return;const P=pl[p],t=P.hand.splice(chooseDiscard(p),1)[0];P.hand.sort(byOrder);discardTile(p,t)}
+function chowCombos(h,t){if(t.type!=='suit')return[];const f=n=>h.find(x=>x.type==='suit'&&x.suit===t.suit&&x.num===n),n=t.num,r=[];
+ for(const [a,b] of [[n-2,n-1],[n-1,n+1],[n+1,n+2]])if(a>=1&&b<=9&&f(a)&&f(b))r.push([f(a),f(b)]);return r}
+function claims(d,t){const out=[];let s=NEXT[d];
+ for(let i=1;i<4;i++,s=NEXT[s]){const P=pl[s],c=counts(P.hand);
+  c[t.key]++;const full=winCounts(c);c[t.key]--;
+  if(full&&!P.passed.has(t.key)){const sc=calcTai(s,t,false,false);if(sc.tai>=S.minTai)out.push({p:s,type:'hu',sc,dist:i});else if(s==='player')out.low=sc.tai}
+  if(c[t.key]>=3)out.push({p:s,type:'kong',dist:i});if(c[t.key]>=2)out.push({p:s,type:'pong',dist:i});
+  if(i===1)for(const cb of chowCombos(P.hand,t))out.push({p:s,type:'chow',combo:cb,dist:1})}
+ return out}
+function aiWant(c){return S[c.p]==='easy'?Math.random()<.4:true}
+function aiChow(p,combo){const lv=S[p];if(lv==='easy')return false;const cn=counts(pl[p].hand.concat(pl[p].melds.flatMap(m=>m.tiles)));
+ let s=0;for(const x of combo)s+=cn[x.key]===1?2:-3;return lv==='medium'?s>=1:s>=0}
+function resolve(d,t,skip){
+ if(G.over)return;
+ const all=claims(d,t),mine=all.filter(c=>c.p==='player'),el2=all.filter(c=>!(skip&&c.p==='player'));
+ if(all.low!=null&&!skip)toast(L().short(t.key,all.low));
+ const hu=el2.filter(c=>c.type==='hu').sort((a,b)=>a.dist-b.dist)[0];
+ if(hu)return hu.p==='player'?ask(d,t,mine):win(hu.p,d,hu.sc,t);
+ const pk=el2.find(c=>c.type==='pong'||c.type==='kong');
+ if(pk){if(pk.p==='player')return ask(d,t,mine);const k=el2.find(c=>c.p===pk.p&&c.type==='kong')||pk;if(aiWant(k))return meld(k.p,k.type,t,null,d)}
+ const ch=el2.filter(c=>c.type==='chow');
+ if(ch.length){if(ch[0].p==='player')return ask(d,t,mine);const b=ch.find(c=>aiChow(c.p,c.combo));if(b)return meld(b.p,'chow',t,b.combo,d)}
+ later(()=>startTurn(NEXT[d]),450)}
+function ask(d,t,opts){const o=['hu','kong','pong','chow'];opts.sort((a,b)=>o.indexOf(a.type)-o.indexOf(b.type));G.claim={d,t,opts};Sound.chime();render()}
+function playerClaim(c){const {d,t}=G.claim;G.claim=null;c.type==='hu'?win('player',d,c.sc,t):meld('player',c.type,t,c.combo,d)}
+function playerPass(){const {d,t,opts}=G.claim;G.claim=null;Sound.click();if(opts.some(c=>c.type==='hu'))pl.player.passed.add(t.key);render();resolve(d,t,true)}
+function meld(p,type,t,combo,d){
+ const P=pl[p],used=[];pl[d].river.pop();
+ if(type==='chow')combo.forEach(x=>{P.hand.splice(P.hand.indexOf(x),1);used.push(x)});
+ else for(let i=0;i<(type==='kong'?3:2);i++)used.push(takeKey(P.hand,t.key));
+ P.melds.push({type,tiles:[t,...used].sort(byOrder)});
+ if(type==='kong'){pl[d].bal-=3;P.bal+=3;Sound.kong()}else Sound.claim();
+ G.last=null;G.lastDrawn=null;G.turn=p;say(type,p,t.key);
+ if(type==='kong'){const r=takeTile(p,true);if(!r||G.over)return;return gotTile(p,r,true)}
+ if(p==='player'){G.wait=true;G.sel=-1;G.selfWin=null;G.selfKongs=selfKongs(P);render()}
+ else{render();later(()=>aiDiscard(p),700)}}
+
+// ---------- AI ----------
+function chooseDiscard(p){const P=pl[p],h=P.hand,lv=S[p]||'medium';
+ if(lv==='easy')return Math.random()*h.length|0;
+ const c=counts(h.concat(P.melds.flatMap(m=>m.tiles))),seen=new Set();
+ if(lv==='hard')for(const s of SEATS)if(s!==p)pl[s].river.forEach(x=>seen.add(x.key));
+ let best=1e9,bi=0;
+ h.forEach((t,i)=>{let s=c[t.key]*10;
+  if(t.type==='suit')for(const d of[-2,-1,1,2]){const n=t.num+d;if(n>=1&&n<=9&&c[n+t.suit])s+=Math.abs(d)===1?6:3}
+  else if(c[t.key]<2)s-=2;
+  if(lv==='hard'){if(seen.has(t.key))s-=4;const r=h.slice();r.splice(i,1);const w=waits(r);if(w.length)s-=100+w.length*8}
+  if(s<best){best=s;bi=i}});
+ return bi}
+
+// ---------- Tile faces (drawn in code, 60 x 80) ----------
+const CJK=`font-family="'Kaiti SC','STKaiti','KaiTi','Noto Serif SC','Noto Serif CJK SC','Songti SC','SimSun',serif" text-anchor="middle"`;
+const tx=(s,x,y,z,c,b=700)=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" font-weight="${b}" ${CJK}>${s}</text>`;
+const RD='#b8231c',GN='#1a7a36',BL='#1b4f96';
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r*.62}" fill="none" stroke="#fffdf2" stroke-width="${r*.16}"/><circle cx="${x}" cy="${y}" r="${r*.22}" fill="#fffdf2"/>`;
+const DOTS={1:[[30,40,23,RD]],2:[[30,21,13,GN],[30,59,13,BL]],3:[[14,16,10.5,BL],[30,40,10.5,RD],[46,64,10.5,GN]],4:[[16,21,11.5,BL],[44,21,11.5,GN],[16,59,11.5,GN],[44,59,11.5,BL]],5:[[14,16,10.5,BL],[46,16,10.5,GN],[30,40,10.5,RD],[14,64,10.5,GN],[46,64,10.5,BL]],6:[[17,14,10,GN],[43,14,10,GN],[17,42,10,RD],[43,42,10,RD],[17,66,10,RD],[43,66,10,RD]],7:[[12,10,8,GN],[30,18,8,GN],[48,26,8,GN],[18,48,9,RD],[42,48,9,RD],[18,69,9,RD],[42,69,9,RD]],8:[10,30,50,70].flatMap(y=>[[18,y,9,BL],[42,y,9,BL]]),9:[[14,GN],[40,RD],[66,BL]].flatMap(([y,c])=>[11,30,49].map(x=>[x,y,8.6,c]))};
+const stick=(x,y,c,h=32,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-4.5" y="${-h/2}" width="9" height="${h}" rx="4" fill="${c}"/><path d="M-5.5 0H5.5" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M0 ${-h/2+4}V-4M0 4V${h/2-4}" stroke="#fffdf2" stroke-width="1.8" stroke-linecap="round"/></g>`;
+const BAM={2:[[30,20,BL],[30,60,GN]],3:[[30,20,BL],[16,60,GN],[44,60,GN]],4:[[16,20,BL],[44,20,GN],[16,60,GN],[44,60,BL]],5:[[13,20,GN],[47,20,BL],[30,40,RD],[13,60,BL],[47,60,GN]],6:[[12,20,GN],[30,20,GN],[48,20,GN],[12,60,BL],[30,60,BL],[48,60,BL]],7:[[30,12,RD,22],[12,40,GN,24],[30,40,BL,24],[48,40,GN,24],[12,67,GN,24],[30,67,BL,24],[48,67,GN,24]],8:[[8,20,GN],[22,20,GN,32,28],[38,20,GN,32,-28],[52,20,GN],[8,60,BL],[22,60,BL,32,-28],[38,60,BL,32,28],[52,60,BL]],9:[[13],[40],[67]].flatMap(([y])=>[[12,y,RD,24],[30,y,BL,24],[48,y,GN,24]])};
+const BIRD=`<path d="M34 40C46 46 50 60 46 76C40 66 34 62 26 58Z" fill="${BL}"/><path d="M30 44C38 54 38 66 34 78C28 68 24 62 20 54Z" fill="${GN}"/><ellipse cx="26" cy="42" rx="14" ry="17" fill="${GN}"/><path d="M24 34C34 34 38 44 32 54C26 50 22 44 24 34Z" fill="${RD}"/><circle cx="24" cy="20" r="10" fill="${GN}"/><circle cx="21" cy="18" r="2.4" fill="#fff"/><path d="M15 19L5 23L15 25Z" fill="#d99a17"/><path d="M26 10L30 2M30 12L37 6" stroke="${RD}" stroke-width="3" stroke-linecap="round"/>`;
+const EMO={'貓':'🐱','鼠':'🐭','雞':'🐓','蜈':'🐛'};
+const IXL={'東':'E','南':'S','西':'W','北':'N','中':'R','發':'G','白':'W'};
+const cache={};
+function face(t,small){const ck=t.key+small+S.index;return cache[ck]||(cache[ck]=mkFace(t,small))}
+function mkFace(t,small){let g='',ix='',col='#223';
+ if(t.type==='suit'){col=SUITCOL[t.suit];
+  if(small)g=`<text x="30" y="45" font-size="48" font-weight="800" text-anchor="middle" fill="${col}" font-family="system-ui,sans-serif">${t.num}</text>`+(t.suit==='萬'?tx('萬',30,75,27,col):t.suit==='筒'?dot(30,64,11,col):`<g transform="translate(30 64) rotate(90)">${stick(0,0,col,34)}</g>`);
+  else{ix=t.num;g=t.suit==='萬'?tx('一二三四五六七八九'[t.num-1],30,36,34,'#1c2a55')+tx('萬',30,74,36,RD):t.suit==='筒'?DOTS[t.num].map(d=>dot(...d)).join(''):t.num===1?BIRD:BAM[t.num].map(b=>stick(...b)).join('')}
+ }else if(t.key==='白')g=`<rect x="10" y="12" width="40" height="56" rx="4" fill="none" stroke="${BL}" stroke-width="5"/><rect x="18" y="20" width="24" height="40" rx="2" fill="none" stroke="${BL}" stroke-width="2"/>`;
+ else if(t.type==='wind'||t.type==='dragon')g=tx(t.key,30,58,50,col=t.key==='中'?RD:t.key==='發'?GN:'#1c2a55');
+ else if(t.type==='animal')return`<svg viewBox="0 0 60 80" aria-hidden="true"><text x="30" y="56" font-size="42" text-anchor="middle">${EMO[t.key]}</text></svg>`;
+ else{const i=FLOWERS.indexOf(t.key);col=i<4?BL:RD;g=tx(t.key,30,48,42,col)+`<text x="30" y="74" font-size="22" font-weight="800" text-anchor="middle" fill="${col}" font-family="system-ui,sans-serif">${i%4+1}</text>`;return`<svg viewBox="0 0 60 80" aria-hidden="true">${g}</svg>`}
+ if(!small&&t.type!=='suit')ix=IXL[t.key];
+ const on=!small&&S.index;
+ return`<svg viewBox="0 0 60 80" aria-hidden="true">${on?`<text x="4" y="16" font-size="16" font-weight="800" fill="${col==='#223'?BL:col}" font-family="system-ui,sans-serif">${ix}</text>`:''}<g transform="${on?'translate(10.5 13) scale(.78)':'translate(4 5.3) scale(.867)'}">${g}</g></svg>`}
+let sizes={hw:48,rw:26,mw:20};
+function tileEl(t,cls,back){const h=/\bh\b/.test(cls),e=el(h?'button':'div','tile '+cls+(back?' back':''));
+ const w=h?sizes.hw:cls.startsWith('r')?sizes.rw:cls.startsWith('big')?44:cls.startsWith('d')?28:cls.startsWith('hm')?sizes.hw*.56:sizes.mw;
+ if(!back){e.innerHTML=face(t,w<30&&!cls.startsWith('d'));e.setAttribute(h?'aria-label':'title',tn(t.key))}
+ if(t.id)e.dataset.id=t.id;return e}
+const meldEl=(m,cls)=>{const g=el('div','meld');m.tiles.forEach((t,i)=>g.append(tileEl(t,cls,m.hidden&&(i===0||i===3))));return g};
+
+// ---------- Layout: sizes chosen so everything fits one screen ----------
+function layout(){const W=innerWidth,H=innerHeight,port=W<H*.95,short=!port&&H<520,b=document.body;
+ b.classList.toggle('port',port);b.classList.toggle('land',!port);b.classList.toggle('short',short);
+ let hw,rw,mw,pw=0,ph=0;
+ if(port){mw=Math.min(((W-24)/3-16)/6-2,24);ph=Math.min(38+4*(mw*1.36+4),H*.19);hw=Math.min((W-16-18-3)/7,H*(H<600?.058:.066),76);const well=H-40-ph-28-50-(hw*2.72+24)-54-60;rw=Math.max(12,Math.min((W/2-16)/8-2,(well/2-24)/3/1.36,40));$('app').insertBefore($('me'),$('act'))}
+ else{hw=Math.min((W-20)/15.6-3,H*.135,66);pw=Math.max(118,Math.min(W*.15,210));mw=Math.min((pw-20)/6-2,26);const well=H-52-50-(hw*1.36+15)-24;rw=Math.max(13,Math.min((W-2*pw-60)/25-2,(well-(short?62:110))/4/1.36-2,(well-20)/5/1.36-2,40));$('act').prepend($('me'))}
+ sizes={hw,rw,mw};const r=document.documentElement.style;for(const [k,v] of Object.entries({hw,rw,mw,pw,ph}))r.setProperty('--'+k,v.toFixed(2)+'px')}
+
+// ---------- Rendering ----------
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function render(){
+ const old={},hadFocus=$('hand').contains(document.activeElement);
+ document.querySelectorAll('#app .tile[data-id]').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());
+ paint();
+ if(hadFocus&&G.sel>=0&&$('hand').children[G.sel])$('hand').children[G.sel].focus();
+ if(still.matches||S.speed<.5)return;
+ document.querySelectorAll('#app .tile[data-id]').forEach(e=>{const n=e.getBoundingClientRect();let o=old[e.dataset.id];
+  if(!o){if(G.last&&e.dataset.id==G.last.t.id&&G.last.p!=='player')o=$('p-'+G.last.p).getBoundingClientRect();
+   else if(G.lastDrawn&&e.dataset.id==G.lastDrawn.id)o=$('mid').getBoundingClientRect();else return;o={left:o.left+o.width/2-n.width/2,top:o.top+o.height/2-n.height/2,width:n.width,height:n.height}}
+  const dx=o.left+o.width/2-n.left-n.width/2,dy=o.top+o.height/2-n.top-n.height/2;
+  if(Math.abs(dx)+Math.abs(dy)>14)e.animate([{translate:`${dx}px ${dy}px`,scale:o.width/n.width,zIndex:3},{translate:'0 0',scale:1,zIndex:3}],{duration:240,easing:'ease-out'})})}
+function infoHTML(s){const w=seatWind(s),b=pl[s].bal;return`<span class="wind w${WINDS.indexOf(w)}" title="${L().wind[w]} ${L().seatW}">${S.lang==='zh'?L().wind[w]:IXL[w]}</span><b>${nm(s)}</b>${dealer===s?`<span class="dm">${S.lang==='zh'?'庄':sizes.mw<19?'D':'Dealer'}</span>`:''}<span class="bal${b<0?' neg':''}">${money(b)}</span>`}
+const bonusEls=s=>[...pl[s].flowers,...pl[s].animals].map(t=>tileEl(t,'s'+(t.type==='animal'||ownFlower(s,t.key)?' score':'')));
+const row=kids=>{const r=el('div','row');r.append(...kids);return r};
+function paint(){
+ const zh=S.lang==='zh',l=L(),P=pl.player;document.documentElement.lang=zh?'zh-CN':'en';
+ document.body.classList.toggle('claiming',!!G.claim);
+ for(const s of ['left','top','right']){const Q=pl[s],p=$('p-'+s);p.classList.toggle('on',G.turn===s&&!G.over);
+  const inf=el('div','info');inf.innerHTML=infoHTML(s);
+  const kids=[inf];const b=bonusEls(s);if(b.length)kids.push(row(b));
+  if(Q.melds.length)kids.push(row(Q.melds.map(m=>meldEl(m,'s'))));
+  if(G.over)kids.push(row(Q.hand.slice().sort(byOrder).map(t=>tileEl(t,'s'))));
+  else if(!document.body.classList.contains('port'))kids.push(row(Q.hand.map(()=>el('div','bk'))));
+  p.replaceChildren(...kids)}
+ for(const s of SEATS){const r=$('r-'+s),R=pl[s].river;r.classList.toggle('many',R.length>(document.body.classList.contains('port')?24:s==='left'||s==='right'?30:22));
+  r.replaceChildren(el('div','who',nm(s)),row(R.map(t=>tileEl(t,'r'+(G.last&&G.last.t===t?' new':'')))))}
+ $('me').className=G.turn==='player'&&!G.over?'on':'';const mi=el('div','info');mi.innerHTML=infoHTML('player');$('me').replaceChildren(mi,row(bonusEls('player')));
+ $('last').replaceChildren(...(G.last?[tileEl({...G.last.t,id:0},'big')]:[]));
+ $('facts').innerHTML=`<span>${l.round} <b>${l.wind[roundWind]}</b></span><span>${l.wall} <b>${deck.length}</b></span>`;
+ $('say').replaceChildren(...G.log.slice(0,3).map(x=>el('div','',l.m[x[0]](...x.slice(1)))));
+ // hand
+ const usable=new Set();if(G.claim)for(const c of G.claim.opts)(c.combo||(c.type==='hu'?[]:P.hand.filter(t=>t.key===G.claim.t.key))).forEach(t=>usable.add(t));
+ const myTurn=G.wait&&!G.over&&!G.claim,ready=new Set();
+ if(myTurn&&S.hints&&!G.selfWin)P.hand.forEach((t,i)=>{const h=P.hand.slice();h.splice(i,1);if(waits(h).length)ready.add(t)});
+ $('hand').replaceChildren(...P.hand.map((t,i)=>{const b=tileEl(t,'h'+(i===G.sel?' sel':'')+(t===G.lastDrawn?' drawn':'')+(usable.has(t)?' use':'')+(ready.has(t)?' ready':''));
+  b.onclick=()=>{if(!G.wait||G.over||G.claim)return;if(G.sel===i)return playerDiscard();G.sel=i;Sound.click();render()};return b}),...P.melds.map(m=>meldEl(m,'hm')));
+ // hint line
+ const H=$('hint');H.replaceChildren();
+ if(!G.over){let h=null;if(S.hints&&!G.wait)h=P.hand;else if(S.hints&&G.sel>=0&&ready.has(P.hand[G.sel])){h=P.hand.slice();h.splice(G.sel,1)}
+  const w=h?waits(h):[];
+  if(w.length){H.append(el('b','',l.waiting));const seen=counts([...P.hand,...SEATS.flatMap(s=>[...pl[s].river,...pl[s].melds.filter(m=>s==='player'||!m.hidden).flatMap(m=>m.tiles)])]);
+   for(const k of w){const only=calcTai('player',keyTile(k),false,false,h).tai<S.minTai;H.append(tileEl(keyTile(k),'s'),el('span','n','×'+Math.max(0,4-seen[k])+(only?' '+l.selfOnly:'')))}}
+  else H.append(el('span','',myTurn?(ready.size?l.pickReady:l.yourTurn):l.wait(nm(G.turn==='player'?'right':G.turn))))}
+ // buttons
+ const A=$('btns');A.replaceChildren();const btn=(txt,cls,fn,tiles)=>{const b=el('button','btn '+cls,txt);if(tiles)b.append(...tiles.map(t=>tileEl({...t,id:0},'s')));b.onclick=fn;A.append(b);return b};
+ if(G.over){btn(l.results,'no',showResults);btn(l.next,'',nextHand)}
+ else if(G.claim){for(const c of G.claim.opts)btn(l[c.type]+(c.type==='hu'?` ${c.sc.tai}${zh?'':' '}${l.tai}`:''),c.type==='hu'?'hu':'go',()=>playerClaim(c),c.combo);btn(l.pass,'no pass',playerPass)}
+ else if(G.wait){if(G.selfWin)btn(`${l.zimo} ${G.selfWin.tai}${zh?'':' '}${l.tai}`,'hu',()=>win('player',null,G.selfWin,G.lastDrawn));
+  for(const k of G.selfKongs)btn(l[k.kind],'go',()=>doKong('player',k),[keyTile(k.key)]);
+  btn(l.discard,'',playerDiscard).disabled=G.sel<0}
+ $('bHome').title=zh?'所有游戏':'All games';$('bHome').setAttribute('aria-label',$('bHome').title);$('bLang').textContent=l.lang;$('bLang').setAttribute('aria-label',zh?'Switch to English':'切换到中文');$('bHelp').setAttribute('aria-label',l.help);$('bSet').setAttribute('aria-label',l.settings)}
+function say(...m){G.log.unshift(m);G.log.length=Math.min(G.log.length,3);$('live').textContent=L().m[m[0]](...m.slice(1))}
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,4500)}
+
+// ---------- Dialogs ----------
+const D=$('dlg');let reopen=null;
+function dialog(fn){reopen=fn;D.replaceChildren();fn(D);if(!D.open)D.showModal();D.scrollTop=0}
+const closeD=()=>{reopen=null;D.close()};D.addEventListener('close',()=>reopen=null);
+function foot(...bs){const f=el('div','foot');for(const [t,c,fn] of bs){const b=el('button','btn '+c,t);b.onclick=fn;f.append(b)}D.append(f);return f}
+const cell=n=>`<td class="${n>0?'pos':n<0?'negv':''}">${n?delta(n):'–'}</td>`;
+function showResults(){if(!G.over)return;dialog(()=>{const l=L(),r=G.result,first=G.log.find(x=>['win','zimo','eight','draw'].includes(x[0]));
+ D.append(el('h2','',l.m[first[0]](...first.slice(1))));
+ if(r.winner){const P=pl[r.winner],sh=el('div','show'),h=P.hand.filter(t=>t!==r.t).sort(byOrder);P.melds.forEach(m=>sh.append(meldEl(m,'d')));h.forEach(t=>sh.append(tileEl(t,'d')));if(r.t){const w=tileEl(r.t,'d new');w.style.marginLeft='8px';sh.append(w)}D.append(sh);
+  const t=el('table');t.innerHTML=r.sc.items.map(([k,n,a])=>`<tr><td>${l.it[k](a)}</td><td>+${n}</td></tr>`).join('')+`<tr class="tot"><td>${l.total}${r.sc.raw>5?` (${l.capped})`:''}</td><td>${r.sc.tai} ${l.tai}</td></tr>`;D.append(t)}
+ const t=el('table');t.innerHTML=`<tr>${l.pay.map(x=>`<th>${x}</th>`).join('')}</tr>`+SEATS.map(s=>{const tot=pl[s].bal-pl[s].start;return`<tr class="${s==='player'?'me':''}"><td>${nm(s)}</td>${cell(r.won[s])}${cell(tot-r.won[s])}${cell(tot)}<td>${money(pl[s].bal)}</td></tr>`}).join('');D.append(t);
+ if(SEATS.some(s=>pl[s].bal-pl[s].start!==r.won[s])){const p=el('p','',l.bonusNote);p.style.cssText='font-size:12px;margin-top:6px';D.append(p)}
+ foot([l.view,'no',closeD],[l.next,'',nextHand]).lastChild.autofocus=true})}
+function showFinal(){dialog(()=>{const l=L();D.append(el('h2','',l.final));const t=el('table');
+ t.innerHTML=`<tr>${l.rank.map(x=>`<th>${x}</th>`).join('')}</tr>`+SEATS.slice().sort((a,b)=>pl[b].bal-pl[a].bal).map(s=>`<tr class="${s==='player'?'me':''}"><td>${1+SEATS.filter(x=>pl[x].bal>pl[s].bal).length}</td><td>${nm(s)}</td><td>${money(pl[s].bal)}</td></tr>`).join('');
+ D.append(t);foot([l.newMatch,'',()=>{closeD();newMatch()}])})}
+function showHelp(){dialog(()=>{const l=L();D.append(el('h2','',l.help));const b=el('div');b.innerHTML=l.helpH();D.append(b);foot([l.close,'',closeD])})}
+function showSettings(){dialog(()=>{const l=L(),s=l.set;D.append(el('h2','',l.settings));
+ const add=(lab,k,opts)=>{const r=el('label','set');r.append(el('span','',lab));let i;
+  if(opts){i=el('select');for(const [v,t] of opts){const o=el('option','',t);o.value=v;i.append(o)}i.value=S[k];i.onchange=()=>{S[k]=typeof S[k]==='number'?+i.value:i.value;upd()}}
+  else{i=el('input');i.type='checkbox';i.checked=S[k];i.onchange=()=>{S[k]=i.checked;upd()}}
+  r.append(i);D.append(r)};
+ const upd=()=>{Sound.muted=!S.sound;save();render();Sound.click()};
+ add(s.minTai,'minTai',[1,2,3].map(n=>[n,n+' '+l.tai]));
+ for(const p of ['left','top','right'])add(`${nm(p)} ${s.opp}`,p,['easy','medium','hard'].map((v,i)=>[v,s.lv[i]]));
+ add(s.speed,'speed',[1.8,1,.4].map((v,i)=>[v,s.speeds[i]]));add(s.rounds,'rounds',[[1,s.roundsO[0]],[4,s.roundsO[1]]]);
+ add(s.hints,'hints');add(s.index,'index');add(s.sound,'sound');
+ foot([l.restart,'danger',()=>dialog(()=>{D.append(el('h2','',l.sure));foot([l.keep,'no',closeD],[l.yes,'danger',()=>{closeD();newMatch()}])})],[l.close,'',closeD])})}
+
+// ---------- Game flow ----------
+function saveMatch(){match={dealer,roundWind,rot,over:G.over,winner:G.result?G.result.winner:null,bal:Object.fromEntries(SEATS.map(s=>[s,G.over?pl[s].bal:pl[s].start]))};save()}
+function newMatch(){pl={};for(const s of SEATS)pl[s]={bal:0};dealer='player';roundWind='東';rot=0;newHand()}
+function nextHand(){if(!G.over)return;Sound.click();if(D.open)closeD();advance(G.result.winner)?showFinal():newHand()}
+// Dealer moves on only when someone else wins. Returns true when the whole game is finished.
+function advance(winner){if(!winner||winner===dealer)return false;
+ const lastRound=WINDS.indexOf(roundWind)+1>=S.rounds;
+ if(rot===3&&lastRound){match=null;save();return true}
+ dealer=NEXT[dealer];if(++rot>=4){rot=0;roundWind=WINDS[WINDS.indexOf(roundWind)+1]}return false}
+function newHand(resumed){
+ gen++;$('toast').hidden=true;deck=mkDeck();dead=deck.splice(-16,16);
+ for(const s of SEATS)Object.assign(pl[s],{start:pl[s].bal,hand:[],melds:[],flowers:[],animals:[],river:[],passed:new Set(),paid:new Set()});
+ G={over:false,turn:dealer,sel:-1,wait:false,last:null,log:[],claim:null,selfWin:null,selfKongs:[],lastDrawn:null,result:null};
+ saveMatch();Sound.deal();say(resumed?'resume':'start',dealer);
+ for(const s of SEATS){for(let i=0;i<13;i++){const t=takeTile(s,false,true);if(!t||G.over)return;pl[s].hand.push(t)}pl[s].hand.sort(byOrder);bites(s,true)}
+ render();later(()=>startTurn(dealer),700)}
+function boot(){if(!match)return newMatch();
+ for(const s of SEATS)pl[s]={bal:match.bal[s]};({dealer,roundWind,rot}=match);
+ if(match.over&&advance(match.winner))return newMatch();newHand(true)}
+function showError(e){const d=el('div','',`Game error: ${e&&e.message}. Reload the page to continue.`);d.style.cssText='position:fixed;inset:auto 0 0;background:#7a1a12;color:#fff;padding:12px;z-index:99';document.body.append(d);console.error(e)}
+window.addEventListener('error',e=>showError(e.error||new Error(e.message)));
+$('bLang').onclick=()=>{S.lang=S.lang==='zh'?'en':'zh';save();$('toast').hidden=true;render()};
+$('bHelp').onclick=showHelp;$('bSet').onclick=showSettings;
+addEventListener('resize',()=>{layout();paint()});
+document.addEventListener('keydown',e=>{if(D.open||!G.wait||G.claim)return;const n=pl.player.hand.length;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();G.sel=G.sel<0?(e.key==='ArrowLeft'?n-1:0):(G.sel+(e.key==='ArrowLeft'?-1:1)+n)%n;render();$('hand').children[G.sel].focus()}
+ else if(e.key==='Enter'&&document.activeElement===document.body)playerDiscard()});
+Sound.muted=!S.sound;layout();
+try{boot()}catch(e){showError(e)}
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});});
+}
+</script>
+</body>
+</html>
