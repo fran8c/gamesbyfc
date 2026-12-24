@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Games by FC — The Arcade</title>
-<meta name="description" content="Free browser games by FC: Velocity, Just a Moment!, 888 Blackjack, SkyDuel, Harvest Tide, Time Hole, Neon 3026, Shaman! and Pappies Monopoly. No download, no sign-up. Play on your phone or computer.">
+<meta name="description" content="Free browser games by FC: Velocity, Just a Moment!, Lion City Megawin, 888 Blackjack, SkyDuel, Harvest Tide, Time Hole, Neon 3026, Shaman! and Pappies Monopoly. No download, no sign-up. Play on your phone or computer.">
 <meta name="theme-color" content="#2b2d6e">
 <meta name="color-scheme" content="dark">
 
@@ -582,6 +582,17 @@ body{
 .card--jam:active{transform:translate(2px,2px);box-shadow:3px 3px 0 #2b2238}
 .card--jam.now-playing{outline-color:#ff5d8f}
 
+/* ---------- LION CITY MEGAWIN ---------- */
+.card--megawin{--acc:#ffc62e;border:3px solid #ffc62e;
+  background:radial-gradient(120% 90% at 80% -10%,rgba(255,150,80,.28),transparent 58%),linear-gradient(180deg,#33256b 0%,#1a1744 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 26px 50px -26px rgba(0,0,0,.95);
+  --fade:#1a1744;--chip-fg:#fff6dc;--chip-bg:rgba(255,255,255,.08);--chip-bd:rgba(255,255,255,.24);--save:#ffe08a}
+.card--megawin .badge{background:#e3202f;color:#fff;border-color:#ffd23f}
+.card--megawin .desc{color:#d5cff0}
+.card--megawin .cta{color:#2b1606;background:linear-gradient(180deg,#fff0a8,#ffc62e 45%,#f08a1d);border-radius:14px;box-shadow:0 5px 0 #a34a10,0 10px 24px -8px rgba(255,150,50,.55)}
+@media (hover:hover){.card--megawin:hover{transform:translateY(-5px);box-shadow:0 34px 64px -26px rgba(0,0,0,.98),0 0 44px -8px rgba(255,198,46,.5)}
+  .card--megawin:hover .cta{filter:brightness(1.06)}}
+
 /* next cabinet: always a full-width banner at the end of the hall */
 .card--soon{border:3px dashed var(--btn-bd);background:rgba(20,42,85,.55)}
 .card--soon .pv-wrap{margin:12px}
@@ -705,6 +716,7 @@ body{
     <ul>
       <li><a href="velocity/">Velocity: The ASEAN Hustle</a></li>
       <li><a href="just-a-moment/">Just a Moment!</a></li>
+      <li><a href="lion-city-megawin/">Lion City Megawin</a></li>
       <li><a href="888-blackjack/">888 Blackjack</a></li>
       <li><a href="skyduel/">SkyDuel</a></li>
       <li><a href="harvest-tide/">Harvest Tide</a></li>
@@ -785,6 +797,15 @@ var GAMES = [
   },
   /* ---- The hall: newest upload first. Add new games at the top of this part. ---- */
   {
+    id: 'megawin', name: 'Lion City Megawin', href: 'lion-city-megawin/', theme: 'megawin', preview: 'megawin',
+    badge: 'New',
+    tag: 'Spin the city',
+    len: 'quick', phone: 'yes',
+    desc: 'Line up hawker bowls, trains and hongbao, then watch the wins cascade. Every spin comes with its own breaking news.',
+    facts: ['Quick 5 minutes', 'Phone ✓', 'Play coins only'],
+    cta: 'Take a spin'
+  },
+  {
     id: 'blackjack', name: '888 Blackjack', href: '888-blackjack/', theme: 'blackjack', preview: 'blackjack',
     badge: 'New',
     tag: 'Beat the dealer',
@@ -853,6 +874,7 @@ var COMING_SOON = {
 
 /* Newest first. */
 var NEWS = [
+  { date: '2026-12-24', html: '<b>Lion City Megawin is open.</b> Spin a 9×9 grid of hawker bowls, trains and hongbao and watch the wins cascade. Play coins only, great on a phone, with its own getai part in “Insert Coin”.' },
   { date: '2026-12-24', html: '<b>888 Blackjack is dealt.</b> Beat the dealer, split your 8s and chase the Lucky 888 bonus. Play chips only, no real money.' },
   { date: '2026-11-26', html: '<b>Just a Moment! opens its doors.</b> Build your own hospital and survive the paperwork. Best on a computer or tablet.' },
   { date: '2026-11-26', html: '<b>A fresh look for the arcade.</b> New colours, a lit-up sign, filters to find a quick game, and a “please hold” part for the theme song.' },
@@ -891,6 +913,14 @@ var VEL_CITIES = ['Singaport', 'Kualalumpurbados', 'Jakartarama', 'Manilamania',
 function velRound(i) { if (i <= 0) return 'Seed'; if (i <= 26) return 'Series ' + String.fromCharCode(64 + i); return 'Series Z' + (i - 26); }
 
 var PROGRESS = {
+  megawin: function () {
+    // the game's own save: s = spins, best = best win
+    var d = readJSON('lionCityMegawin.v3');
+    if (!d || !d.s) return null;
+    var best = d.best > 0 ? 'Best win $' + fmt(d.best) : '';
+    var n = fmt(d.s) + (d.s === 1 ? ' spin' : ' spins');
+    return { line: (best ? best + ' · ' : '') + n, resume: best || n };
+  },
   velocity: function () {
     var sv = readJSON('velocity.save');
     if (sv && sv.name) {
@@ -959,7 +989,7 @@ var PROGRESS = {
   }
 };
 
-var RESUME_DOT = { jam: '#ff5d8f', velocity: '#fbbf24', pappies: '#ec4899', shaman: '#7fe0ff', neon: '#ff3ec8', timehole: '#3dffa8', harvest: '#FFC93C', skyduel: '#ffb347', blackjack: '#6fdc9c' };
+var RESUME_DOT = { jam: '#ff5d8f', velocity: '#fbbf24', pappies: '#ec4899', shaman: '#7fe0ff', neon: '#ff3ec8', timehole: '#3dffa8', harvest: '#FFC93C', skyduel: '#ffb347', blackjack: '#6fdc9c', megawin: '#ffc62e' };
 
 /* ---------- build cards ---------- */
 function cardHTML(g) {
@@ -1099,6 +1129,64 @@ var TAU = Math.PI * 2;
 function rnd(a, b) { return a + Math.random() * (b - a); }
 
 var PREVIEWS = {
+
+  /* Lion City Megawin: a small board that spins, lines up a win, pops it and drops new tiles in.
+     The pictures are the game's own symbols. */
+  megawin: (function () {
+    var ART = {"merlion": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"128\" height=\"128\"><defs><linearGradient id=\"t\" x2=\"0\" y2=\"1\"><stop stop-color=\"#1fc9d8\"/><stop offset=\"1\" stop-color=\"#066088\"/></linearGradient><linearGradient id=\"h\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"url(#t)\"/><path d=\"M12 1.5h40A10.5 10.5 0 0 1 62.5 12v8Q32 30 1.5 20v-8A10.5 10.5 0 0 1 12 1.500Z\" fill=\"url(#h)\"/><path d=\"M46 56Q60 52 57 39Q50 41 51 33Q55 25 62 25Q60 33 61 40Q61 56 46 60Z\" fill=\"#bff6ff\" stroke=\"#0a4d66\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"29\" r=\"7.5\" fill=\"#e8720c\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><circle cx=\"44.75\" cy=\"38.4\" r=\"7.5\" fill=\"#e8720c\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><circle cx=\"36.25\" cy=\"44.22\" r=\"7.5\" fill=\"#e8720c\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><circle cx=\"25.75\" cy=\"44.22\" r=\"7.5\" fill=\"#e8720c\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><circle cx=\"17.25\" cy=\"38.4\" r=\"7.5\" fill=\"#e8720c\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><circle cx=\"14\" cy=\"29\" r=\"7.5\" fill=\"#e8720c\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><circle cx=\"17.25\" cy=\"19.6\" r=\"7.5\" fill=\"#e8720c\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><circle cx=\"25.75\" cy=\"13.78\" r=\"7.5\" fill=\"#e8720c\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><circle cx=\"36.25\" cy=\"13.78\" r=\"7.5\" fill=\"#e8720c\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><circle cx=\"44.75\" cy=\"19.6\" r=\"7.5\" fill=\"#e8720c\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><circle cx=\"31\" cy=\"29\" r=\"18.5\" fill=\"#ff9d1f\"/><circle cx=\"19\" cy=\"17\" r=\"4.5\" fill=\"#ffd58a\" stroke=\"#2a1a2e\" stroke-width=\"1.8\"/><circle cx=\"43\" cy=\"17\" r=\"4.5\" fill=\"#ffd58a\" stroke=\"#2a1a2e\" stroke-width=\"1.8\"/><circle cx=\"31\" cy=\"30\" r=\"14\" fill=\"#ffd077\"/><path d=\"M10 62Q12 46 31 47Q50 46 52 62Z\" fill=\"#35d0e6\" stroke=\"#0a4d66\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 55q4-5 8 0q4-5 8 0q4-5 8 0q4-5 8 0\" fill=\"none\" stroke=\"#d7fbff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"25.5\" cy=\"27\" r=\"2.7\" fill=\"#2a1a2e\"/><circle cx=\"36.5\" cy=\"27\" r=\"2.7\" fill=\"#2a1a2e\"/><circle cx=\"26.4\" cy=\"26\" r=\"0.9\" fill=\"#fff\"/><circle cx=\"37.4\" cy=\"26\" r=\"0.9\" fill=\"#fff\"/><ellipse cx=\"31\" cy=\"36\" rx=\"8\" ry=\"5.5\" fill=\"#fff3d6\"/><path d=\"M27.5 31.500h7L31 35.500Z\" fill=\"#2a1a2e\"/><path d=\"M31 35.500v2M31 37.500q-3 3-5.5.5M31 37.500q3 3 5.5.5\" fill=\"none\" stroke=\"#2a1a2e\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 13L24 5l4 4.500L31 3l3 6.500L38 5l2 8Z\" fill=\"#ffe45c\" stroke=\"#2a1a2e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"11\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".35\" stroke-width=\"2\"/></svg>", "hdb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"128\" height=\"128\"><defs><linearGradient id=\"t\" x2=\"0\" y2=\"1\"><stop stop-color=\"#a98bff\"/><stop offset=\"1\" stop-color=\"#4a2da6\"/></linearGradient><linearGradient id=\"h\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"url(#t)\"/><path d=\"M12 1.5h40A10.5 10.5 0 0 1 62.5 12v8Q32 30 1.5 20v-8A10.5 10.5 0 0 1 12 1.500Z\" fill=\"url(#h)\"/><rect x=\"38\" y=\"18\" width=\"20\" height=\"40\" fill=\"#5f45b8\" rx=\"2\"/><rect x=\"42\" y=\"23\" width=\"4\" height=\"4\" fill=\"#ffe9a0\"/><rect x=\"42\" y=\"31\" width=\"4\" height=\"4\" fill=\"#ffe9a0\"/><rect x=\"42\" y=\"39\" width=\"4\" height=\"4\" fill=\"#ffe9a0\"/><rect x=\"42\" y=\"47\" width=\"4\" height=\"4\" fill=\"#ffe9a0\"/><rect x=\"49\" y=\"23\" width=\"4\" height=\"4\" fill=\"#ffe9a0\"/><rect x=\"49\" y=\"31\" width=\"4\" height=\"4\" fill=\"#ffe9a0\"/><rect x=\"49\" y=\"39\" width=\"4\" height=\"4\" fill=\"#ffe9a0\"/><rect x=\"49\" y=\"47\" width=\"4\" height=\"4\" fill=\"#ffe9a0\"/><rect x=\"9\" y=\"8\" width=\"36\" height=\"50\" fill=\"#fff4df\" rx=\"2\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><rect x=\"9\" y=\"8\" width=\"8\" height=\"43\" fill=\"#ff6b6b\"/><rect x=\"37\" y=\"8\" width=\"8\" height=\"43\" fill=\"#22c1a6\"/><rect x=\"9\" y=\"7\" width=\"36\" height=\"4\" fill=\"#ffc53d\" stroke=\"#2a1a2e\" stroke-width=\"1.5\"/><rect x=\"20.5\" y=\"15\" width=\"5.5\" height=\"5.5\" fill=\"#3c7fd6\" rx=\"1\"/><rect x=\"20.5\" y=\"15\" width=\"5.5\" height=\"2\" fill=\"#a8d8ff\"/><rect x=\"20.5\" y=\"24\" width=\"5.5\" height=\"5.5\" fill=\"#3c7fd6\" rx=\"1\"/><rect x=\"20.5\" y=\"24\" width=\"5.5\" height=\"2\" fill=\"#a8d8ff\"/><rect x=\"20.5\" y=\"33\" width=\"5.5\" height=\"5.5\" fill=\"#3c7fd6\" rx=\"1\"/><rect x=\"20.5\" y=\"33\" width=\"5.5\" height=\"2\" fill=\"#a8d8ff\"/><rect x=\"20.5\" y=\"42\" width=\"5.5\" height=\"5.5\" fill=\"#3c7fd6\" rx=\"1\"/><rect x=\"20.5\" y=\"42\" width=\"5.5\" height=\"2\" fill=\"#a8d8ff\"/><rect x=\"28.5\" y=\"15\" width=\"5.5\" height=\"5.5\" fill=\"#3c7fd6\" rx=\"1\"/><rect x=\"28.5\" y=\"15\" width=\"5.5\" height=\"2\" fill=\"#a8d8ff\"/><rect x=\"28.5\" y=\"24\" width=\"5.5\" height=\"5.5\" fill=\"#3c7fd6\" rx=\"1\"/><rect x=\"28.5\" y=\"24\" width=\"5.5\" height=\"2\" fill=\"#a8d8ff\"/><rect x=\"28.5\" y=\"33\" width=\"5.5\" height=\"5.5\" fill=\"#3c7fd6\" rx=\"1\"/><rect x=\"28.5\" y=\"33\" width=\"5.5\" height=\"2\" fill=\"#a8d8ff\"/><rect x=\"28.5\" y=\"42\" width=\"5.5\" height=\"5.5\" fill=\"#3c7fd6\" rx=\"1\"/><rect x=\"28.5\" y=\"42\" width=\"5.5\" height=\"2\" fill=\"#a8d8ff\"/><rect x=\"12\" y=\"51\" width=\"3\" height=\"7\" fill=\"#8a7f94\"/><rect x=\"20\" y=\"51\" width=\"3\" height=\"7\" fill=\"#8a7f94\"/><rect x=\"28\" y=\"51\" width=\"3\" height=\"7\" fill=\"#8a7f94\"/><rect x=\"36\" y=\"51\" width=\"3\" height=\"7\" fill=\"#8a7f94\"/><rect x=\"9\" y=\"50\" width=\"36\" height=\"2\" fill=\"#2a1a2e\"/><path d=\"M17 24.500H4M17 40.500H4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4.5\" y=\"25\" width=\"4.5\" height=\"6\" fill=\"#ffe45c\"/><rect x=\"10.5\" y=\"25\" width=\"4.5\" height=\"6\" fill=\"#4fd6ff\"/><rect x=\"4.5\" y=\"41\" width=\"4.5\" height=\"6\" fill=\"#ff8fd0\"/><rect x=\"10.5\" y=\"41\" width=\"4.5\" height=\"6\" fill=\"#fff\"/><rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"11\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".35\" stroke-width=\"2\"/></svg>", "hawker": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"128\" height=\"128\"><defs><linearGradient id=\"t\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ff9a52\"/><stop offset=\"1\" stop-color=\"#c43a17\"/></linearGradient><linearGradient id=\"h\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"url(#t)\"/><path d=\"M12 1.5h40A10.5 10.5 0 0 1 62.5 12v8Q32 30 1.5 20v-8A10.5 10.5 0 0 1 12 1.500Z\" fill=\"url(#h)\"/><path d=\"M22 15q-4-4 0-8M32 13q-4-4 0-8M42 15q-4-4 0-8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\".75\"/><path d=\"M41 28L59 7M46 29L62 12\" fill=\"none\" stroke=\"#2a1a2e\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M41 28L59 7M46 29L62 12\" fill=\"none\" stroke=\"#ffd9a0\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 32Q12 20 32 20Q52 20 55 32Z\" fill=\"#ffcf3f\" stroke=\"#2a1a2e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 29q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0\" fill=\"none\" stroke=\"#e89a10\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"22\" cy=\"25\" r=\"5.5\" fill=\"#fff\" stroke=\"#2a1a2e\" stroke-width=\"1.5\"/><circle cx=\"22\" cy=\"25\" r=\"2.7\" fill=\"#ff9d1f\"/><path d=\"M36 28q0-8 8-7q-1 7-8 7Z\" fill=\"#36c46b\" stroke=\"#2a1a2e\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 32H58Q57 50 42 55V58H22V55Q7 50 6 32Z\" fill=\"#fff\" stroke=\"#2a1a2e\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 37H56\" fill=\"none\" stroke=\"#2f7de0\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 50q-1-7 6-7q0-3 3-3q3 0 3 3l3 1l-3 1q0 6-5 6Z\" fill=\"#e63946\"/><path d=\"M24 50q-5-2-4-7q3 0 5 4\" fill=\"#14786b\"/><circle cx=\"34\" cy=\"42.5\" r=\"0.8\" fill=\"#2a1a2e\"/><rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"11\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".35\" stroke-width=\"2\"/></svg>", "mrt": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"128\" height=\"128\"><defs><linearGradient id=\"t\" x2=\"0\" y2=\"1\"><stop stop-color=\"#5fe08d\"/><stop offset=\"1\" stop-color=\"#0b7c49\"/></linearGradient><linearGradient id=\"h\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"url(#t)\"/><path d=\"M12 1.5h40A10.5 10.5 0 0 1 62.5 12v8Q32 30 1.5 20v-8A10.5 10.5 0 0 1 12 1.500Z\" fill=\"url(#h)\"/><path d=\"M14 62L20 54M50 62L44 54M20 59H44\" fill=\"none\" stroke=\"#d9ffe8\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"7\" width=\"40\" height=\"47\" fill=\"#f4f7fb\" rx=\"12\" stroke=\"#2a1a2e\" stroke-width=\"2.2\"/><path d=\"M13 34H51V42Q51 53 40 53H24Q13 53 13 42Z\" fill=\"#e63946\"/><rect x=\"17\" y=\"15\" width=\"30\" height=\"18\" fill=\"#17233f\" rx=\"5\"/><path d=\"M20 17h9l-7 14h-2q-1 0-1-1V18q0-1 1-1Z\" fill=\"#4f77b8\"/><rect x=\"23\" y=\"9.5\" width=\"18\" height=\"4\" fill=\"#ffb82e\" rx=\"2\"/><path d=\"M13 38H51\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20.5\" cy=\"45\" r=\"3.6\" fill=\"#ffe45c\" stroke=\"#2a1a2e\" stroke-width=\"1.5\"/><circle cx=\"43.5\" cy=\"45\" r=\"3.6\" fill=\"#ffe45c\" stroke=\"#2a1a2e\" stroke-width=\"1.5\"/><rect x=\"27\" y=\"43\" width=\"10\" height=\"4\" fill=\"#8c1c2b\" rx=\"2\"/><rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"11\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".35\" stroke-width=\"2\"/></svg>", "hongbao": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"128\" height=\"128\"><defs><linearGradient id=\"t\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffe88a\"/><stop offset=\"1\" stop-color=\"#dd930d\"/></linearGradient><linearGradient id=\"h\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"url(#t)\"/><path d=\"M12 1.5h40A10.5 10.5 0 0 1 62.5 12v8Q32 30 1.5 20v-8A10.5 10.5 0 0 1 12 1.500Z\" fill=\"url(#h)\"/><g transform=\"rotate(14 32 32)\"><rect x=\"20\" y=\"8\" width=\"28\" height=\"46\" fill=\"#a3101d\" rx=\"3\" stroke=\"#2a1a2e\" stroke-width=\"2\"/></g><g transform=\"rotate(-6 32 32)\"><rect x=\"16\" y=\"8\" width=\"30\" height=\"49\" fill=\"#e3202f\" rx=\"4\" stroke=\"#2a1a2e\" stroke-width=\"2.2\"/><path d=\"M17 12Q17 9 20 9H42Q45 9 45 12V17Q31 30 17 17Z\" fill=\"#ff5148\"/><path d=\"M17 17Q31 30 45 17\" fill=\"none\" stroke=\"#ffd23f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"31\" cy=\"33\" r=\"9.5\" fill=\"#ffd23f\" stroke=\"#a86a00\" stroke-width=\"1.8\"/><circle cx=\"31\" cy=\"33\" r=\"6.8\" fill=\"none\" stroke=\"#fff1a8\" stroke-width=\"1.4\"/><rect x=\"28\" y=\"30\" width=\"6\" height=\"6\" fill=\"#c01524\" rx=\"1\" stroke=\"#a86a00\" stroke-width=\"1.2\"/><path d=\"M21 50q5-5 10 0q5-5 10 0\" fill=\"none\" stroke=\"#ffd23f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"11\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".35\" stroke-width=\"2\"/></svg>", "erp": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"128\" height=\"128\"><defs><linearGradient id=\"t\" x2=\"0\" y2=\"1\"><stop stop-color=\"#5fb4ff\"/><stop offset=\"1\" stop-color=\"#1a45ab\"/></linearGradient><linearGradient id=\"h\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"url(#t)\"/><path d=\"M12 1.5h40A10.5 10.5 0 0 1 62.5 12v8Q32 30 1.5 20v-8A10.5 10.5 0 0 1 12 1.500Z\" fill=\"url(#h)\"/><path d=\"M8 62L26 30H38L56 62Z\" fill=\"#3a4358\"/><path d=\"M32 33v4M32 42v6M32 53v8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 60V15M55 60V15\" fill=\"none\" stroke=\"#2a1a2e\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 60V15M55 60V15\" fill=\"none\" stroke=\"#eef2fb\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"9\" width=\"56\" height=\"11\" fill=\"#eef2fb\" rx=\"2\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><path d=\"M8 19l6-9l6 9l6-9l6 9l6-9l6 9l6-9l6 9\" fill=\"none\" stroke=\"#9aa8c6\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"17\" y=\"14\" width=\"30\" height=\"14\" fill=\"#141826\" rx=\"2.5\" stroke=\"#2a1a2e\" stroke-width=\"2\"/><path d=\"M22 18v6M22 18h4M22 21h3M22 24h4M30 24v-6h3q2 1.5 0 3h-3l3.5 3M38 24v-6h3q2.5 1.7 0 3.500h-3\" fill=\"none\" stroke=\"#ff9d1f\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"13\" cy=\"24\" r=\"2.4\" fill=\"#ff4d4d\"/><circle cx=\"51\" cy=\"24\" r=\"2.4\" fill=\"#5dff9b\"/><path d=\"M21 54q0-4 2.5-4.500l2.5-6q.7-1.5 2.5-1.500h7q1.8 0 2.5 1.500l2.5 6Q43 50 43 54v5H21Z\" fill=\"#ff5a4d\" stroke=\"#2a1a2e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26.5 49l1.5-4h8l1.5 4Z\" fill=\"#bfe6ff\"/><circle cx=\"25\" cy=\"54\" r=\"1.7\" fill=\"#ffe45c\"/><circle cx=\"39\" cy=\"54\" r=\"1.7\" fill=\"#ffe45c\"/><rect x=\"1\" y=\"1\" width=\"62\" height=\"62\" rx=\"11\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".35\" stroke-width=\"2\"/></svg>"};
+    var IDS = Object.keys(ART), IMG = null;
+    var RUNS = [   // [cells as col,row], symbol, label
+      [[[1, 1], [2, 1], [3, 1], [4, 1]], 'hongbao', '+$65'],
+      [[[2, 0], [3, 1], [4, 2], [5, 3]], 'hawker', '+$5'],
+      [[[4, 0], [4, 1], [4, 2], [4, 3]], 'mrt', '+$60'],
+      [[[1, 2], [2, 2], [3, 2], [4, 2], [5, 2]], 'merlion', '+$20']
+    ];
+    function pick() { return IDS[Math.floor(Math.random() * IDS.length)]; }
+    return function (c, w, h, t, s, dt) {
+      if (!IMG) { IMG = {}; IDS.forEach(function (k) { var im = new Image(); im.onload = function () { window.dispatchEvent(new Event('jampics')); }; im.src = 'data:image/svg+xml,' + encodeURIComponent(ART[k]); IMG[k] = im; }); }
+      var R = 4, pad = h * .05, top = h * .17, sz = (h - top - pad) / R, C = Math.max(6, Math.floor((w - pad * 2) / sz)), x0 = (w - C * sz) / 2;
+      if (!s.g || s.C !== C) { s.C = C; s.g = []; for (var i = 0; i < C * R; i++) s.g.push(pick()); s.n = 0; s.t = 0; s.win = 1240; s.drop = {}; plan(); }
+      function plan() {
+        s.run = RUNS[s.n % RUNS.length]; s.off = Math.floor((C - 6) / 2); s.fin = [];
+        for (var i = 0; i < C * R; i++) s.fin.push(IDS[(i * 5 + Math.floor(i / C) * 2 + s.n) % IDS.length]);
+        s.run[0].forEach(function (p) { s.fin[p[1] * C + p[0] + s.off] = s.run[1]; });
+      }
+      s.t += dt;
+      // sky
+      var g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1b1848'); g.addColorStop(.7, '#6b2f68'); g.addColorStop(1, '#c9624e');
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      // timeline: 0-1.1 spin, 1.1-2.8 win, 2.8-3.2 pop, 3.2-4 drop
+      var T = s.t, inWin = T > 1.3 && T < 3.1;
+      if (T > 4.4) { s.t = 0; s.n++; plan(); T = 0; }
+      if (T < 1.1) { s.k = (s.k || 0) + dt; if (s.k > .08) { s.k = 0; for (i = 0; i < C * R; i++) s.g[i] = T > .3 + (i % C) / C * .7 ? s.fin[i] : pick(); } }
+      else if (T < 3.1) s.g = s.fin.slice();
+      var hit = {}; s.run[0].forEach(function (p) { hit[p[1] * C + p[0] + s.off] = 1; });
+      if (T >= 3.1 && !s.done) { s.done = 1; Object.keys(hit).forEach(function (i) { s.g[i] = pick(); }); s.win += 65; }
+      if (T < 3.1) s.done = 0;
+      for (var r = 0; r < R; r++) for (var q = 0; q < C; q++) {
+        i = r * C + q; var im = IMG[s.g[i]]; if (!im.complete || !im.naturalWidth) continue;
+        var x = x0 + q * sz, y = top + r * sz, k = 1, a = 1;
+        if (inWin) { if (hit[i]) k = 1 + Math.sin(t * 9) * .05; else a = .38; }
+        if (T >= 3.1 && hit[i]) { var d = Math.min(1, (T - 3.1) / .45); y -= (1 - d * d) * sz * 1.6; a = d; }
+        var z = (sz - 3) * k; c.globalAlpha = a; c.drawImage(im, x + (sz - z) / 2, y + (sz - z) / 2, z, z); c.globalAlpha = 1;
+      }
+      function mid(p) { return [x0 + (p[0] + s.off + .5) * sz, top + (p[1] + .5) * sz]; }
+      if (inWin) {
+        var A = mid(s.run[0][0]), B = mid(s.run[0][s.run[0].length - 1]), f = Math.min(1, (T - 1.3) / .35);
+        c.save(); c.lineCap = 'round'; c.shadowColor = '#ffd23f'; c.shadowBlur = 14; c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = Math.max(3, sz * .08);
+        c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f); c.stroke(); c.restore();
+        var mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2 - (T - 1.3) * 6, fs = Math.round(sz * .5);
+        c.font = '900 ' + fs + 'px Inter,system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.lineWidth = fs * .28; c.lineJoin = 'round'; c.strokeStyle = '#2a1a2e'; c.strokeText(s.run[2], mx, my); c.fillStyle = '#ffe45c'; c.fillText(s.run[2], mx, my);
+      }
+      // jackpot strip
+      c.fillStyle = 'rgba(12,10,36,.72)'; c.fillRect(0, 0, w, top - h * .03);
+      var js = Math.round(h * .075); c.font = '900 ' + js + 'px Inter,system-ui,sans-serif'; c.textBaseline = 'middle';
+      var amt = '$' + fmt(2500 + s.n * 5), ty = (top - h * .03) / 2;
+      c.textAlign = 'right'; c.fillStyle = '#ffd23f'; c.fillText(amt, w - pad * 1.4, ty);
+      c.fillStyle = '#fff'; c.fillText('JACKPOT', w - pad * 1.4 - c.measureText(amt).width - js * .6, ty);
+    };
+  })(),
 
   /* Just a Moment!: the waiting room, drawn with the game's own pictures (in previews/just-a-moment.json).
      Patients queue for reception, the board counts up, the receptionist keeps them waiting. */
@@ -1903,7 +1991,7 @@ var PREVIEWS = {
 /* =========================================================
    THEME SONG — "Insert Coin", the Games by FC theme.
    Made live in the browser, nothing to download.
-   One tune, eight parts: each part plays it in the style of a game.
+   One tune, nine parts: each part plays it in the style of a game.
    ========================================================= */
 var Theme = (function () {
   var BPM = 112, STEP = 60 / BPM / 4, BARS = 8, PART = BARS * 16;
@@ -1915,7 +2003,8 @@ var Theme = (function () {
     { id: 'neon',     name: 'Neon 3026' },
     { id: 'timehole', name: 'Time Hole' },
     { id: 'harvest',  name: 'Harvest Tide' },
-    { id: 'skyduel',  name: 'SkyDuel' }
+    { id: 'skyduel',  name: 'SkyDuel' },
+    { id: 'megawin',  name: 'Lion City Megawin' }
   ];
   // Am  F  C  G
   var ROOT = [45, 41, 48, 43];
@@ -2084,6 +2173,20 @@ var Theme = (function () {
         var rf = mtof(lead[1] + 12);
         tone(rf, t, STEP * lead[2] * 0.9, 'sawtooth', 0.035, { echo: 0.22, lp: 5200 });
         tone(rf, t, STEP * lead[2] * 0.9, 'square', 0.022, { detune: -8, echo: 0.15 });
+      }
+    }
+    else if (id === 'megawin') {                   // lion city megawin: getai night, brassy disco with a cowbell and slot chimes
+      if (pos % 4 === 0) kick(t, 0.5);
+      if (pos === 4 || pos === 12) clap(t);
+      if (pos % 4 === 2) hat(t, 0.055, true); else hat(t, 0.022);
+      if (pos === 0 || pos === 3 || pos === 6 || pos === 10 || pos === 12) { tone(845, t, 0.07, 'square', 0.014, { lp: 3000 }); tone(562, t, 0.07, 'square', 0.014, { lp: 3000 }); }   // cowbell
+      if (pos % 2 === 0) tone(mtof(root + (pos % 4 === 2 ? 12 : 0)), t, STEP * 1.5, 'sawtooth', 0.075, { lp: 1000 });       // octave bass
+      if (pos === 3 || pos === 6 || pos === 11 || pos === 14) tri.forEach(function (n, j) { tone(mtof(n + 12), t, STEP * 1.1, 'sawtooth', 0.017, { lp: 3200, detune: j * 5 - 5 }); });  // brass stabs
+      if (last && pos >= 8) tone(mtof([69, 72, 76, 79, 81, 84, 88, 91][pos - 8] + 12), t, 0.22, 'triangle', 0.035, { echo: 0.35 });   // coins pay out
+      if (lead) {                                  // big stage lead with a wobble, doubled an octave up
+        var gf = mtof(lead[1]);
+        tone(gf, t, STEP * lead[2] * 0.95, 'sawtooth', 0.04, { vib: 1, echo: 0.28, lp: 4200, hold: 0.6 });
+        tone(gf * 2, t, STEP * lead[2] * 0.8, 'square', 0.014, { echo: 0.2, lp: 5000 });
       }
     }
     else {                                         // harvest tide: reef calypso, marimba and steel drum

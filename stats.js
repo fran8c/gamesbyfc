@@ -16,6 +16,7 @@
   var GAMES = {
     'velocity': 'Velocity',
     'just-a-moment': 'Just a Moment!',
+    'lion-city-megawin': 'Lion City Megawin',
     '888-blackjack': '888 Blackjack',
     'skyduel': 'SkyDuel',
     'harvest-tide': 'Harvest Tide',
