@@ -4,7 +4,7 @@
    Everything else (icons, fonts): use the saved copy, refresh in the background.
    When you add a game, add its folder to PAGES and bump VERSION. */
 
-var VERSION = 'gbfc-v5';
+var VERSION = 'gbfc-v7';
 var PAGES = [
   './',
   './velocity/',
@@ -13,7 +13,8 @@ var PAGES = [
   './neon-3026/',
   './time-hole/',
   './harvest-tide/',
-  './skyduel/'
+  './skyduel/',
+  './888-blackjack/'
   // just-a-moment/ has its own offline worker (and is 3 MB), so it isn't pre-saved here
 ];
 var ASSETS = [

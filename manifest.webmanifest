@@ -1,7 +1,7 @@
 {
   "name": "Games by FC",
   "short_name": "Games by FC",
-  "description": "Free browser games by FC: Velocity, Just a Moment!, SkyDuel, Harvest Tide, Time Hole, Neon 3026, Shaman! and Pappies Monopoly.",
+  "description": "Free browser games by FC: Velocity, Just a Moment!, 888 Blackjack, SkyDuel, Harvest Tide, Time Hole, Neon 3026, Shaman! and Pappies Monopoly.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -36,6 +36,10 @@
     {
       "name": "Just a Moment!",
       "url": "just-a-moment/"
+    },
+    {
+      "name": "888 Blackjack",
+      "url": "888-blackjack/"
     },
     {
       "name": "SkyDuel",
